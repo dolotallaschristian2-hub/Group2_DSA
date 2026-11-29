@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 import java.util.*;
+import java.sql.*;
 
 public class MapClass extends JFrame implements ActionListener{
     private final int customerId;
@@ -15,9 +16,11 @@ public class MapClass extends JFrame implements ActionListener{
     private JComboBox<String> loc;
     private JTextArea text;
     private JScrollPane sc;
+    private final int orderId;
     
-    MapClass(int customerId){
+    MapClass(int customerId, int orderId){
         this.customerId = customerId;
+        this.orderId = orderId;
         
         setTitle("Bai N Eat - Restaurant Location");
         setSize(600, 650);
@@ -36,12 +39,7 @@ public class MapClass extends JFrame implements ActionListener{
         deliveryRoute.addRoad(resName, "PUP Biñan- CITE", 2.5);
         
         loc = new JComboBox<>();
-        
-        loc.addItem("Biñan Plaza");
-        loc.addItem("Biñan City Hall");
-        loc.addItem("PUP Biñan- CITE");
-        loc.addItem("Customer Location A");
-        
+        loadCustomerAdd();
         loc.setBounds(180, 430, 200, 25);
         add(loc);
         
@@ -179,7 +177,29 @@ public class MapClass extends JFrame implements ActionListener{
             g2.dispose();
         }
     }
-    
+   private void loadCustomerAdd(){
+       String sql = "SELECT address FROM orders"
+               + "WHERE customerid = ? AND orderid = ?";
+       
+       try(Connection c = DBConnection.getConnection();
+               PreparedStatement pse = c.prepareStatement(sql)){
+           
+            pse.setInt(1, customerId);
+            pse.setInt(2, orderId);
+
+            try(ResultSet rs = pse.executeQuery()){
+                if(rs.next()){
+                    String cust = rs.getString("address");
+                    loc.addItem(cust);
+                }else{
+                    JOptionPane.showMessageDialog(this, "Delivery Address not Found");
+                }
+            }
+            
+       }catch(SQLException ex){
+           JOptionPane.showMessageDialog(this, "Unable to load delivery address " + ex.getMessage());
+       }
+   }
     
 }
 

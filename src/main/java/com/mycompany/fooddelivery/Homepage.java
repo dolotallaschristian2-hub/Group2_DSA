@@ -10,7 +10,7 @@ public class Homepage extends JFrame implements ActionListener {
 
     private int customerId;
 
-    private JLabel lblDashboard, bannerTitle, bannerSubtitle;
+    private JLabel lblDashboard, bannerTitle, bannerSubtitle, restaurantTitle;
 
     private JPanel sidebar, main, banner, banner2;
 
@@ -152,7 +152,7 @@ public class Homepage extends JFrame implements ActionListener {
         bannerSubtitle.setForeground(cream);
         banner.add(bannerSubtitle);
 
-        JLabel restaurantTitle = new JLabel("Choose Your Restaurant");
+        restaurantTitle = new JLabel("Choose Your Restaurant");
         restaurantTitle.setBounds(15, 10, 370, 30);
         restaurantTitle.setFont(new Font("Arial", Font.BOLD, 18));
         restaurantTitle.setForeground(brown);

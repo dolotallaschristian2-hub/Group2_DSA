@@ -368,47 +368,65 @@ public class jolCustomer extends JFrame implements ActionListener {
     
     private void trackMyOrder() {
         
-        String input = JOptionPane.showInputDialog(this,"Enter your Order ID:");
-
-        if (input == null || input.trim().isEmpty()) {
-        return;
-    }
-
-    try {
-        int orderId = Integer.parseInt(input.trim());
-
-        String sql = "SELECT status FROM orders_jol "
-                + "WHERE orderid = ? AND customerid = ?";
-
-        try (Connection c = DBConnection.getConnection();
-             PreparedStatement p = c.prepareStatement(sql)) {
-
-            p.setInt(1, orderId);
-            p.setInt(2, customerid);
-
-            try (ResultSet rs = p.executeQuery()) {
-                if (rs.next()) {
+         String sql = "SELECT orderid, items, total, status, type "
+        + "FROM orders WHERE customerid = ? ORDER BY orderid DESC";
+        
+        ArrayList <Integer> orderIds = new ArrayList<>();
+        ArrayList <String> orderOpt = new ArrayList<>();
+        
+        try(Connection c =  DBConnection.getConnection();
+                PreparedStatement p =c.prepareStatement(sql)){
+            
+            p.setInt(1, customerid);
+            
+            try(ResultSet rs = p.executeQuery()){
+                while(rs.next()){
+                    int id = rs.getInt("orderid");
+                    String items = rs.getString("items");
+                    double total = rs.getDouble("total");
                     String status = rs.getString("status");
-    
-                    // Keep the existing order tracking function
-                    JOptionPane.showMessageDialog(this,"Order ID: " + orderId+ "\nStatus: " + status,"Order Tracking",JOptionPane.INFORMATION_MESSAGE);
-
-                    // Open Mapclass after finding the order
-                    MapClassJol map = new MapClassJol();
-                    map.setVisible(true);
-
-                } else {
-                    JOptionPane.showMessageDialog(this,"Order ID not found.","Order Tracking",JOptionPane.WARNING_MESSAGE);
+                    String type = rs.getString("type");
+                    
+                    orderIds.add(id);
+                    
+                    String details = type + "|" + status + "|" + items + "| P" + String.format("%.2f", total);
+                    
+                    orderOpt.add(details);
                 }
             }
+            if(orderIds.isEmpty()){
+                JOptionPane.showMessageDialog(this, "You dont have order to track", "Info", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            Object selected = JOptionPane.showInputDialog(this, "Select the order you want to track", "Track my Order", JOptionPane.QUESTION_MESSAGE, null, orderOpt.toArray(), orderOpt.get(0));
+            if(selected == null){
+                return;
+            }
+            int index = orderOpt.indexOf(selected);
+            int selectedOrderId = orderIds.get(index);
+            
+            String trackSQL = "SELECT status FROM orders "
+                    + "WHERE orderid = ? AND customerid = ?";
+            
+            try(PreparedStatement ps = c.prepareStatement(trackSQL)){
+                ps.setInt(1, selectedOrderId);
+                ps.setInt(2, customerid);
+                
+                try(ResultSet rs = ps.executeQuery()){
+                    if(rs.next()){
+                        String stat = rs.getString("status");
+                        JOptionPane.showMessageDialog(this, "Your Order Status: " + stat, "Order Tracking", JOptionPane.INFORMATION_MESSAGE);
+                        MapClass map = new MapClass(customerid, selectedOrderId);
+                        map.setVisible(true);
+                    }
+                }
+            }
+            
+             
+        }catch(SQLException ex){
+            JOptionPane.showMessageDialog(this, "Unable To Track Order" + ex.getMessage());
         }
-
-    } catch (NumberFormatException ex) {
-        JOptionPane.showMessageDialog(this,"Please enter a valid numeric Order ID.");
-
-    } catch (SQLException ex) {
-        JOptionPane.showMessageDialog(this,"Unable to track order: " + ex.getMessage());
-        }
+        
     }
 }
 
