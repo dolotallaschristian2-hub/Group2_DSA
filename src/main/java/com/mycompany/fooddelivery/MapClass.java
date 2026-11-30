@@ -37,7 +37,9 @@ public class MapClass extends JFrame implements ActionListener{
         deliveryRoute.addRoad("Biñan City Hall", "Customer Location A", 1.5);
         deliveryRoute.addRoad("Biñan Plaza", "Customer Location A", 2.0);
         deliveryRoute.addRoad(resName, "PUP Biñan- CITE", 2.5);
-        
+        deliveryRoute.addRoad("Biñan Plaza", "Santo Tomas", 2.0);
+        deliveryRoute.addRoad("Biñan City Hall", "Santo Tomas", 1.5);
+
         loc = new JComboBox<>();
         loadCustomerAdd();
         loc.setBounds(180, 430, 200, 25);
@@ -94,15 +96,46 @@ public class MapClass extends JFrame implements ActionListener{
             m.setVisible(true);
             this.dispose();
         }else if(e.getSource() == route){
-            String start = resName;
-            String destination = (String)loc.getSelectedItem();
-            LinkedList<String> shortestPath = deliveryRoute.Shortestroute(start, destination);
+            String address = (String)loc.getSelectedItem();
             
-            if(shortestPath == null){
-                text.setText("No Available Route");
-            }else {
-                text.setText("Shortest Delivery Route: \n" + String.join("--->", shortestPath));
-            }
+                if(address == null){
+                JOptionPane.showMessageDialog(this, "No Delivery Address Found");
+                return;
+                }
+            
+            String destination = "";
+            
+                if(address.toLowerCase().contains("san antonio")){
+                    destination = "San Antonio";
+                }
+                else if(address.toLowerCase().contains("santo tomas")|| address.toLowerCase().contains("sto.tomas")){
+                    destination = "Santo Tomas";
+                }
+                else if(address.toLowerCase().contains("pup cite") || address.toLowerCase().contains("canlalay")){
+                    destination = "Pup Cite";
+                }
+                else if(address.toLowerCase().contains("pup") || address.toLowerCase().contains("zapote")){
+                    destination = "Pup Main";
+                }   
+                else if(address.toLowerCase().contains("plaza") || address.toLowerCase().contains("poblacion")){
+                    destination = "Biñan Plaza";
+                }
+                if(destination.isEmpty()){
+                    text.setText("Location is not Supported Yet");
+                    return;
+                }
+                
+                LinkedList<String> shortestPath = deliveryRoute.Shortestroute(resName, destination);
+                
+                if(shortestPath == null){
+                    text.setText("No Available Route");
+                }else{
+                    double distance = deliveryRoute.getDistance(resName, destination);
+                    
+                    text.setText("Shortest Route:\n "
+                            + String.join("---->", shortestPath)
+                            + "\n Total Distance: " + distance + "km");
+                }
         }
     }
     
@@ -178,7 +211,7 @@ public class MapClass extends JFrame implements ActionListener{
         }
     }
    private void loadCustomerAdd(){
-       String sql = "SELECT address FROM orders"
+       String sql = "SELECT address FROM orders "
                + "WHERE customerid = ? AND orderid = ?";
        
        try(Connection c = DBConnection.getConnection();

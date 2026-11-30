@@ -369,7 +369,7 @@ public class jolCustomer extends JFrame implements ActionListener {
     private void trackMyOrder() {
         
          String sql = "SELECT orderid, items, total, status, type "
-        + "FROM orders WHERE customerid = ? ORDER BY orderid DESC";
+        + "FROM orders_jol WHERE customerid = ? ORDER BY orderid DESC";
         
         ArrayList <Integer> orderIds = new ArrayList<>();
         ArrayList <String> orderOpt = new ArrayList<>();
@@ -405,7 +405,7 @@ public class jolCustomer extends JFrame implements ActionListener {
             int index = orderOpt.indexOf(selected);
             int selectedOrderId = orderIds.get(index);
             
-            String trackSQL = "SELECT status FROM orders "
+            String trackSQL = "SELECT status FROM orders_jol "
                     + "WHERE orderid = ? AND customerid = ?";
             
             try(PreparedStatement ps = c.prepareStatement(trackSQL)){
@@ -416,7 +416,7 @@ public class jolCustomer extends JFrame implements ActionListener {
                     if(rs.next()){
                         String stat = rs.getString("status");
                         JOptionPane.showMessageDialog(this, "Your Order Status: " + stat, "Order Tracking", JOptionPane.INFORMATION_MESSAGE);
-                        MapClass map = new MapClass(customerid, selectedOrderId);
+                        MapClassJol map = new MapClassJol(customerid, selectedOrderId);
                         map.setVisible(true);
                     }
                 }
