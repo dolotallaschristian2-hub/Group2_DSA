@@ -8,8 +8,8 @@ import java.sql.*;
 
 public class MapclassChow extends JFrame implements ActionListener{
     private final int customerId;
-    private final String resName = "McDonald's Biñan Bayan";
-    private final String resLoc = "35 A Bonifacio Street, Brgy. Poblacion";
+    private final String resName = "Chowking Shell Mamplasan";
+    private final String resLoc = "Shell SLEX Mamplasan, Brgy. Mamplasan";
     private JLabel title, name, add, custt;
     private JButton con, route;
     private route deliveryRoute;
@@ -31,12 +31,18 @@ public class MapclassChow extends JFrame implements ActionListener{
         
         deliveryRoute = new route();
         
-        deliveryRoute.addRoad(resName, "Biñan Plaza" , 1.0);
-        deliveryRoute.addRoad("Biñan Plaza", "Biñan City Hall", 1.5);
-        deliveryRoute.addRoad(resName, "Biñan City Hall", 2.0);
+        deliveryRoute.addRoad(resName, "Biñan Plaza" , 2.15);
+        deliveryRoute.addRoad("Biñan Plaza", "Biñan City Hall", 4.5);
+        deliveryRoute.addRoad(resName, "Biñan City Hall", 1.0);
         deliveryRoute.addRoad("Biñan City Hall", "Customer Location A", 1.5);
         deliveryRoute.addRoad("Biñan Plaza", "Customer Location A", 2.0);
-        deliveryRoute.addRoad(resName, "PUP Biñan- CITE", 2.5);
+        deliveryRoute.addRoad(resName, "PUP Biñan- CITE", 5);
+        deliveryRoute.addRoad("Biñan City Hall", resLoc, 1.25);
+        deliveryRoute.addRoad("Santo Tomas", "PUP Biñan - CITE", 4);
+        deliveryRoute.addRoad(resLoc, "Biñan Plaza", 2);
+        deliveryRoute.addRoad(resLoc, "Santo Tomas", 2.25);
+        deliveryRoute.addRoad(resLoc, "San Antonio", 2.15);
+        deliveryRoute.addRoad(resLoc, "Pavilion", 1.15);
         
         loc = new JComboBox<>();
         loadCustomerAdd();
@@ -90,20 +96,59 @@ public class MapclassChow extends JFrame implements ActionListener{
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource() == con){
-            mcdoCustomer m = new mcdoCustomer(customerId);
+            chowCustomer m = new chowCustomer(customerId);
             m.setVisible(true);
             this.dispose();
-        }else if(e.getSource() == route){
-            String start = resName;
-            String destination = (String)loc.getSelectedItem();
-            LinkedList<String> shortestPath = deliveryRoute.Shortestroute(start, destination);
             
-            if(shortestPath == null){
-                text.setText("No Available Route");
-            }else {
-                text.setText("Shortest Delivery Route: \n" + String.join("--->", shortestPath));
+        }else if(e.getSource() == route){
+         String address = (String)loc.getSelectedItem();
+            
+                if(address == null){
+                JOptionPane.showMessageDialog(this, "No Delivery Address Found");
+                return;
+                }
+            
+            String destination = "";
+            
+                if(address.toLowerCase().contains("san antonio")){
+                    destination = "San Antonio";
+                }
+                else if(address.toLowerCase().contains("santo Tomas")|| address.toLowerCase().contains("sto.tomas")){
+                    destination = "Santo Tomas";
+                }
+                else if(address.toLowerCase().contains("pup cite") || address.toLowerCase().contains("canlalay")){
+                    destination = "Pup Cite";
+                }
+                else if(address.toLowerCase().contains("pup") || address.toLowerCase().contains("zapote")){
+                    destination = "Pup Main";
+                }   
+                else if(address.toLowerCase().contains("plaza") || address.toLowerCase().contains("poblacion")){
+                    destination = "Biñan Plaza";
+                }
+                else if(address.toLowerCase().contains("mamplasan")){
+                    destination = resLoc;
+                }
+                else if(address.toLowerCase().contains("pavilion")){
+                    destination = "Pavilion Mall";
+                }
+                if(destination.isEmpty()){
+                    text.setText("Location is not Supported Yet");
+                    return;
+                }
+                
+                LinkedList<String> shortestPath = deliveryRoute.Shortestroute(resName, destination);
+                
+                if(shortestPath == null){
+                    text.setText("No Available Route");
+                }else{
+                    double distance = deliveryRoute.getDistance(resName, destination);
+                    
+                    text.setText("Shortest Route:\n "
+                            + String.join("---->", shortestPath)
+                            + "\n Total Distance: " + distance + "km");
+                }
+            
             }
-        }
     }
     
     public class MapPanel extends JPanel {
@@ -113,6 +158,7 @@ public class MapclassChow extends JFrame implements ActionListener{
         setBorder(BorderFactory.createLineBorder(Color.GRAY));
     }
 
+   
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -131,44 +177,63 @@ public class MapclassChow extends JFrame implements ActionListener{
         g2.setColor(new Color(225, 235, 215));
         g2.fillRect(0, 0, width, height);
 
-        // Main roads
-        g2.setColor(Color.WHITE);
-        g2.setStroke(new BasicStroke(30));
+        // Parks
+        g2.setColor(new Color(160, 205, 145));
+        g2.fillRoundRect(30, 30, 150, 110, 20, 20);
+        g2.fillRoundRect(width - 190, 30, 150, 110, 20, 20);
+        g2.fillRoundRect(30, height - 150, 140, 110, 20, 20);
 
-        g2.drawLine(0, height - 100, width, 100);
-        g2.drawLine(100, 0, width - 100, height);
-        g2.drawLine(0, height / 2, width, height / 2);
+        // Buildings
+        g2.setColor(new Color(190, 190, 190));
+        g2.fillRect(220, 40, 100, 65);
+        g2.fillRect(width - 310, 40, 100, 65);
+        g2.fillRect(220, height - 130, 100, 65);
+        g2.fillRect(width - 310, height - 130, 100, 65);
+
+        // Roads
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new BasicStroke(35));
+
+        // Horizontal roads
+        g2.drawLine(0, height / 3, width, height / 3);
+        g2.drawLine(0, height * 2 / 3, width, height * 2 / 3);
+
+        // Vertical roads
+        g2.drawLine(width / 3, 0, width / 3, height);
+        g2.drawLine(width * 2 / 3, 0, width * 2 / 3, height);
 
         // Road borders
-        g2.setColor(new Color(180, 180, 180));
+        g2.setColor(new Color(170, 170, 170));
         g2.setStroke(new BasicStroke(2));
 
-        g2.drawLine(0, height - 100, width, 100);
-        g2.drawLine(100, 0, width - 100, height);
-        g2.drawLine(0, height / 2, width, height / 2);
+        g2.drawLine(0, height / 3, width, height / 3);
+        g2.drawLine(0, height * 2 / 3, width, height * 2 / 3);
+        g2.drawLine(width / 3, 0, width / 3, height);
+        g2.drawLine(width * 2 / 3, 0, width * 2 / 3, height);
 
         // Road names
         g2.setColor(Color.DARK_GRAY);
         g2.setFont(new Font("Arial", Font.BOLD, 12));
 
-        g2.drawString("Robinson Galleria", 20, height / 2 - 15);
-        g2.drawString("National Road", width - 150, 90);
-        g2.drawString("Biñan Road", 110, 30);
+        g2.drawString("National Road", 15, height / 3 - 15);
+        g2.drawString("Biñan Road", 15, height * 2 / 3 - 15);
+        g2.drawString("Poblacion Street", width / 3 + 15, 20);
+        g2.drawString("Bonifacio Street", width * 2 / 3 + 15, 20);
 
-        // Landmark 1
-        drawMarker(g2, 100, height / 2 - 12,
+        // Landmarks
+        drawMarker(g2, 70, height / 3 - 12,
                    Color.BLUE, "Biñan Plaza");
 
-        // Landmark 2
-        drawMarker(g2, width / 2 - 12, 100,
+        drawMarker(g2, width / 3 + 20, 60,
                    Color.ORANGE, "City Hall");
 
-        // Restaurant marker
-        drawMarker(g2, width / 2 + 40, height / 2 + 30,
+        // Restaurant
+        drawMarker(g2, width * 2 / 3 - 10,
+                   height * 2 / 3 - 12,
                    Color.RED, "McDonald's");
 
-        // Customer marker
-        drawMarker(g2, width - 100, height - 80,
+        // Customer
+        drawMarker(g2, width - 100, height - 100,
                    new Color(30, 150, 70), "Customer");
 
         g2.dispose();
@@ -185,13 +250,14 @@ public class MapclassChow extends JFrame implements ActionListener{
 
         g2.setColor(Color.BLACK);
         g2.setFont(new Font("Arial", Font.BOLD, 12));
+
         g2.drawString(label, x + 25, y + 15);
     }
 }
 
     
    private void loadCustomerAdd(){
-       String sql = "SELECT address FROM orders_chow"
+       String sql = "SELECT address FROM orders_chow "
                + "WHERE customerid = ? AND orderid = ?";
        
        try(Connection c = DBConnection.getConnection();

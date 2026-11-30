@@ -8,8 +8,8 @@ import java.sql.*;
 
 public class MapClassJol extends JFrame implements ActionListener{
     private final int customerId;
-    private final String resName = "McDonald's Biñan Bayan";
-    private final String resLoc = "35 A Bonifacio Street, Brgy. Poblacion";
+    private final String resName = "Jollibee Pavilion";
+    private final String resLoc = "Building B, Pavilion Mall, Brgy. San Antonio";
     private JLabel title, name, add, custt;
     private JButton con, route;
     private route deliveryRoute;
@@ -31,12 +31,16 @@ public class MapClassJol extends JFrame implements ActionListener{
         
         deliveryRoute = new route();
         
-        deliveryRoute.addRoad(resName, "Biñan Plaza" , 1.0);
-        deliveryRoute.addRoad("Biñan Plaza", "Biñan City Hall", 1.5);
+        deliveryRoute.addRoad(resName, "Biñan Plaza" , 1.5);
+        deliveryRoute.addRoad("Biñan Plaza", "Biñan City Hall", 2.5);
         deliveryRoute.addRoad(resName, "Biñan City Hall", 2.0);
         deliveryRoute.addRoad("Biñan City Hall", "Customer Location A", 1.5);
         deliveryRoute.addRoad("Biñan Plaza", "Customer Location A", 2.0);
         deliveryRoute.addRoad(resName, "PUP Biñan- CITE", 2.5);
+        deliveryRoute.addRoad("Biñan Plaza", "Santo Tomas", 2.0);
+        deliveryRoute.addRoad("Biñan City Hall", "Santo Tomas", 1.25);
+        deliveryRoute.addRoad("Biñan City Hall", "San Antonio", 0.75);
+        deliveryRoute.addRoad("Biñan City Hall", resLoc, 0.5);
         
         loc = new JComboBox<>();
         loadCustomerAdd();
@@ -90,7 +94,7 @@ public class MapClassJol extends JFrame implements ActionListener{
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource() == con){
-            mcdoCustomer m = new mcdoCustomer(customerId);
+            jolCustomer m = new jolCustomer(customerId);
             m.setVisible(true);
             this.dispose();
         }else if(e.getSource() == route){
@@ -103,13 +107,13 @@ public class MapClassJol extends JFrame implements ActionListener{
             
             String destination = "";
             
-                if(address.toLowerCase().contains("San antonio")){
+                if(address.toLowerCase().contains("san antonio")){
                     destination = "San Antonio";
                 }
-                else if(address.toLowerCase().contains("Santo Tomas")|| address.toLowerCase().contains("Sto.Tomas")){
+                else if(address.toLowerCase().contains("santo tomas")|| address.toLowerCase().contains("sto.tomas")){
                     destination = "Santo Tomas";
                 }
-                else if(address.toLowerCase().contains("pup cite") || address.toLowerCase().contains("Canlalay")){
+                else if(address.toLowerCase().contains("pup cite") || address.toLowerCase().contains("canlalay")){
                     destination = "Pup Cite";
                 }
                 else if(address.toLowerCase().contains("pup") || address.toLowerCase().contains("zapote")){
@@ -117,6 +121,9 @@ public class MapClassJol extends JFrame implements ActionListener{
                 }   
                 else if(address.toLowerCase().contains("plaza") || address.toLowerCase().contains("poblacion")){
                     destination = "Biñan Plaza";
+                }
+                else if(address.toLowerCase().contains("pavilion")){
+                    destination = resLoc;
                 }
                 if(destination.isEmpty()){
                     text.setText("Location is not Supported Yet");

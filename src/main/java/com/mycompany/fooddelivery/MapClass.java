@@ -118,7 +118,7 @@ public class MapClass extends JFrame implements ActionListener{
                     destination = "Pup Main";
                 }   
                 else if(address.toLowerCase().contains("plaza") || address.toLowerCase().contains("poblacion")){
-                    destination = "Biñan Plaza";
+                    destination = resLoc;
                 }
                 if(destination.isEmpty()){
                     text.setText("Location is not Supported Yet");

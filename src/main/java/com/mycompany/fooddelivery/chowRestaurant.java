@@ -24,7 +24,7 @@ public class chowRestaurant extends JFrame implements ActionListener {
         
         this.customerid = customerid;
         
-        label = new JLabel("Welcome, MANG INASAL", SwingConstants.CENTER);
+        label = new JLabel("Welcome, Chowking", SwingConstants.CENTER);
         label.setBounds(180, 30, 200, 30);
         label.setFont(new Font("Arial", Font.BOLD, 16));
         add(label);
