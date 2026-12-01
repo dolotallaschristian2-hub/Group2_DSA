@@ -171,7 +171,7 @@ public class profile extends JFrame implements ActionListener {
         id.setBorder(BorderFactory.createLineBorder(line, 1, true));
         box.add(id);        
         
-        history.setBounds(75, 105, 200, 45);
+        history.setBounds(75, 170, 200, 45);;
         history.setFont(new Font("SansSerif", Font.BOLD, 14));
         history.setBackground(light);
         history.setForeground(dark);
