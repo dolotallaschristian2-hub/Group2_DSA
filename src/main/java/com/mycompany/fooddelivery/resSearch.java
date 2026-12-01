@@ -13,7 +13,6 @@ public class resSearch extends JFrame implements ActionListener {
     private JButton searchButton;
     private JTextArea resultArea;
 
-    // Correct Hash Table class
     private final Hashing hashTable;
 
     public resSearch() {
@@ -32,9 +31,9 @@ public class resSearch extends JFrame implements ActionListener {
         title.setBounds(75, 25, 350, 30);
         add(title);
 
-        JLabel locationLabel = new JLabel("Enter Graph Location:");
+        JLabel locationLabel = new JLabel("Enter Restaurant or Location:");
         locationLabel.setFont(new Font("Arial", Font.BOLD, 14));
-        locationLabel.setBounds(40, 85, 250, 25);
+        locationLabel.setBounds(40, 85, 300, 25);
         add(locationLabel);
 
         searchField = new JTextField();
@@ -63,44 +62,64 @@ public class resSearch extends JFrame implements ActionListener {
 
     private void searchRestaurant() {
 
-        String location = searchField.getText().trim();
+        String search = searchField.getText().trim();
 
-        if (location.isEmpty()) {
+        if (search.isEmpty()) {
+
             JOptionPane.showMessageDialog(
                 this,
-                "Please enter a graph location!"
+                "Please enter a restaurant or location!"
             );
+
             return;
         }
 
         ArrayList<String> restaurants =
-            hashTable.searchRestaurant(location);
+                hashTable.searchRestaurant(search);
+
+        ArrayList<String> locations =
+                hashTable.searchLocations(search);
 
         resultArea.setText("");
 
         if (restaurants.isEmpty()) {
 
             resultArea.setText(
-                "No restaurants found at:\n" + location
+                "No restaurants found for:\n" + search
             );
 
-        } else {
+            return;
+        }
 
-            resultArea.append("Customer Location: " + location + "\n\n");
-            resultArea.append("Available Restaurants:\n\n");
+        resultArea.append("Search: " + search + "\n\n");
+        resultArea.append("Available Restaurants:\n\n");
 
-            for (String restaurant : restaurants) {
-                resultArea.append(" - " + restaurant + "\n");
+        for (String restaurant : restaurants) {
+
+            resultArea.append("Restaurant: " + restaurant + "\n");
+
+            for (String location : locations) {
+
+                ArrayList<String> matchingRestaurants =
+                        hashTable.searchRestaurant(location);
+
+                if (matchingRestaurants.contains(restaurant)) {
+
+                    resultArea.append("Location: " + location + "\n");
+                }
             }
+
+            resultArea.append("\n");
         }
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-      if(e.getSource() == searchButton){
-              searchRestaurant();
-      }else if(e.getSource() == searchField){
+
+        if (e.getSource() == searchButton ||
+            e.getSource() == searchField) {
+
             searchRestaurant();
-      }
+        }
     }
 }

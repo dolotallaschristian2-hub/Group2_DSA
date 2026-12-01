@@ -5,6 +5,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.util.*;
 
 public class Homepage extends JFrame implements ActionListener {
 
@@ -390,8 +391,50 @@ public class Homepage extends JFrame implements ActionListener {
             this.dispose();
             
         } else if (e.getSource() == searchb){
-            resSearch r = new resSearch();
-            r.setVisible(true);
+           
+    String keyword = search.getText().trim();
+
+    if (keyword.isEmpty() ||
+        keyword.equalsIgnoreCase("Search food or restaurant")) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Please enter a restaurant or location!"
+        );
+
+        return;
+    }
+
+    Hashing hashTable = new Hashing();
+
+    ArrayList<String> restaurants =
+            hashTable.searchRestaurant(keyword);
+
+    if (restaurants.isEmpty()) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "No restaurants found for: " + keyword
+        );
+
+    } else {
+
+        StringBuilder result = new StringBuilder();
+
+        result.append("Search: ").append(keyword).append("\n\n");
+        result.append("Available Restaurants:\n\n");
+
+        for (String restaurant : restaurants) {
+            result.append("- ").append(restaurant).append("\n");
+        }
+
+        JOptionPane.showMessageDialog(
+            this,
+            result.toString(),
+            "Restaurant Search Results",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+    };
         }
     }
 }
