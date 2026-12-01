@@ -113,8 +113,7 @@ public class Orderss extends JFrame implements ActionListener{
         mang.addActionListener(this);
         chow.addActionListener(this);
         
-        Color peach = new Color(250, 232, 210);
-        Color white = Color.WHITE;
+        
         Color dark = new Color(28, 33, 39);
         Color orange = new Color(224, 90, 43);
         Color light = new Color(248, 250, 252);
