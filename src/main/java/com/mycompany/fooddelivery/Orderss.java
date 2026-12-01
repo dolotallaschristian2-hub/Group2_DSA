@@ -6,7 +6,6 @@ import static java.awt.SystemColor.text;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
-import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 
 public class Orderss extends JFrame implements ActionListener{
     private JLabel set;
@@ -113,7 +112,7 @@ public class Orderss extends JFrame implements ActionListener{
         mang.addActionListener(this);
         chow.addActionListener(this);
         
-        peach = new Color(250, 232, 210);
+        
         Color dark = new Color(28, 33, 39);
         Color orange = new Color(224, 90, 43);
         Color light = new Color(248, 250, 252);

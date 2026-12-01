@@ -5,6 +5,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.util.*;
 
 public class Homepage extends JFrame implements ActionListener {
 
@@ -14,7 +15,7 @@ public class Homepage extends JFrame implements ActionListener {
 
     private JPanel sidebar, main, banner, banner2;
 
-    private JButton home, browse, orders, profile, settings, logout;
+    private JButton home, browse, orders, profile, settings, logout, searchb;
     private JButton mcdo, jollibee, manginasal, chowking;
 
     private JTextField search;
@@ -120,7 +121,7 @@ public class Homepage extends JFrame implements ActionListener {
 
         // SEARCH FIELD
         search = new JTextField();
-        search.setBounds(200, 15, 200, 30);
+        search.setBounds(160, 15, 160, 30);
         search.setFont(new Font("Arial", Font.PLAIN, 12));
         search.setBackground(white);
         search.setForeground(brown);
@@ -132,10 +133,14 @@ public class Homepage extends JFrame implements ActionListener {
         );
         search.setText("Search food or restaurant");
         main.add(search);
+        
+        searchb = new JButton("🔎");
+        searchb.setBounds(360, 15 ,60, 32);
+        main.add(searchb);
 
         // LABELS
         lblDashboard = new JLabel("Food Delivery");
-        lblDashboard.setBounds(30, 15, 400, 40);
+        lblDashboard.setBounds(20, 15, 400, 40);
         lblDashboard.setFont(new Font("Arial", Font.BOLD, 25));
         lblDashboard.setForeground(brown);
         main.add(lblDashboard);
@@ -170,6 +175,7 @@ public class Homepage extends JFrame implements ActionListener {
         jollibee.addActionListener(this);
         manginasal.addActionListener(this);
         chowking.addActionListener(this);
+        searchb.addActionListener(this);
         
         Color peach = new Color(250, 232, 210);
         Color white = Color.WHITE;
@@ -237,7 +243,7 @@ public class Homepage extends JFrame implements ActionListener {
         lblDashboard.setFont(new Font("SansSerif",Font.BOLD,22));
         lblDashboard.setForeground(dark);
         
-        search.setBounds(200, 18, 220, 32);
+        search.setBounds(200, 15, 150, 32);
         search.setFont(new Font("SansSerif", Font.PLAIN,14));
         search.setForeground(new Color(120,126,134));
         search.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),BorderFactory.createEmptyBorder(0, 8, 0, 8)));
@@ -383,6 +389,52 @@ public class Homepage extends JFrame implements ActionListener {
             chowCustomer c = new chowCustomer(customerId);
             c.setVisible(true);
             this.dispose();
+            
+        } else if (e.getSource() == searchb){
+           
+    String keyword = search.getText().trim();
+
+    if (keyword.isEmpty() ||
+        keyword.equalsIgnoreCase("Search food or restaurant")) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Please enter a restaurant or location!"
+        );
+
+        return;
+    }
+
+    Hashing hashTable = new Hashing();
+
+    ArrayList<String> restaurants =
+            hashTable.searchRestaurant(keyword);
+
+    if (restaurants.isEmpty()) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "No restaurants found for: " + keyword
+        );
+
+    } else {
+
+        StringBuilder result = new StringBuilder();
+
+        result.append("Search: ").append(keyword).append("\n\n");
+        result.append("Available Restaurants:\n\n");
+
+        for (String restaurant : restaurants) {
+            result.append("- ").append(restaurant).append("\n");
+        }
+
+        JOptionPane.showMessageDialog(
+            this,
+            result.toString(),
+            "Restaurant Search Results",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+    };
         }
     }
 }
