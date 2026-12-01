@@ -6,7 +6,6 @@ import static java.awt.SystemColor.text;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
-import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 
 public class Orderss extends JFrame implements ActionListener{
     private JLabel set;

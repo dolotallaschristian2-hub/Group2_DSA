@@ -1,139 +1,119 @@
-
+ 
 package com.mycompany.fooddelivery;
 
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.*;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.sql.*;
+import java.util.*;
 
 public class mcdoCustomer extends JFrame implements ActionListener {
-
-    private final int customerid;
-
-    private JLabel title, queueLabel, addressLabel;
-    private JLabel phoneLabel, nameLabel, totalLabel;
-
+    
+    private int customerid;
+    private JLabel title, queueLabel, addressLabel, phoneLabel, nameLabel;
     private JTable menuTable;
     private DefaultTableModel menuModel;
-
-    private JTextArea cartArea, queueArea, address;
-
+    private JTextArea cartArea, queueArea;
+    private JLabel totalLabel;
     private JComboBox<String> sizes;
     private JSpinner qty;
-
     private JTextField customerName, phone;
-
-    private JButton addBtn, normalBtn, priorityBtn;
-    private JButton trackbtn, back;
-
-    private JScrollPane cartScroll, menuScroll;
-    private JScrollPane addressScroll, queueScroll;
-
-    private final List<String> cartItems = new ArrayList<>();
-
+    private JTextArea address;
     private double cartTotal = 0;
+    private int orderCounter = 1;
+    private JButton addBtn, normalBtn, priorityBtn, trackbtn, back;
+    private ArrayList<String> cartItems;
+    private JScrollPane cartScroll, menuScroll, addressScroll, queueScroll;
+    private Queue<Order> normalQueue = new LinkedList<>();
+    private PriorityQueue<Order> priorityQueue =
+        new PriorityQueue<>(
+            Comparator.comparingInt((Order o) -> o.priorityLevel)
+                      .thenComparingInt(o -> o.orderNo)
+        );
 
-    // Order model used for displaying database queue records.
     static class Order {
-
         int orderNo;
-        int customerId;
+        int priorityLevel;
         String items;
-        String address;
         String type;
-        String status;
+        String customer;
+        String phone;
+        String address;
         double total;
 
-        Order(int orderNo, int customerId, String items,
-              String address, String type, String status,
-              double total) {
+        Order(int no, String items, double total,
+              int level, String type, String customer,
+              String phone, String address) {
 
-            this.orderNo = orderNo;
-            this.customerId = customerId;
+            this.orderNo = no;
             this.items = items;
-            this.address = address;
-            this.type = type;
-            this.status = status;
             this.total = total;
+            this.priorityLevel = level;
+            this.type = type;
+            this.customer = customer;
+            this.phone = phone;
+            this.address = address;
         }
 
         @Override
         public String toString() {
             return "Order #" + orderNo
-                    + " [" + type + "]"
-                    + "\nCustomer ID: " + customerId
-                    + "\nStatus: " + status
-                    + "\nAddress: " + address
-                    + "\nItems: " + items
-                    + "\nTotal: P" + String.format("%.2f", total)
-                    + "\n-----------------------------";
+                + " [" + type + "]"
+                + "\nCustomer: " + customer
+                + "\nPhone: " + phone
+                + "\nAddress: " + address
+                + "\nItems: " + items
+                + "\nTotal: P" + String.format("%.2f", total)
+                + "\n-------------------------";
         }
     }
 
     public mcdoCustomer(int customerid) {
-
-        this.customerid = customerid;
-
-        setTitle("Online Food Delivery System - McDonalds");
+        setTitle("Online Food Delivery System");
         setSize(700, 800);
         setLayout(null);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
 
-        // Title
-        title = new JLabel("McDonalds - FOOD DELIVERY",
-                SwingConstants.CENTER);
-        title.setBounds(180, 10, 350, 25);
-        title.setFont(new Font("Arial", Font.BOLD, 17));
+        this.customerid = customerid;
+
+        
+        title = new JLabel("ONLINE FOOD DELIVERY", SwingConstants. CENTER);
+        title.setBounds(220, 10, 300, 25);
         add(title);
 
         // Menu table
         menuModel = new DefaultTableModel(
-                new String[]{"Food ID", "Food Name", "Price"}, 0) {
-
+            new String[]{"Food ID", "Food Name", "Price"}, 0
+        ) {
             @Override
-            public boolean isCellEditable(int row, int column) {
+            public boolean isCellEditable(int r, int c) {
                 return false;
             }
         };
 
         menuTable = new JTable(menuModel);
-        menuTable.setSelectionMode(
-                ListSelectionModel.SINGLE_SELECTION);
 
         menuScroll = new JScrollPane(menuTable);
         menuScroll.setBounds(20, 45, 645, 150);
         add(menuScroll);
 
-        // Food size
-        sizes = new JComboBox<>(
-                new String[]{"Small", "Medium", "Large", "None"});
+        // Food selection
+        sizes = new JComboBox<>(new String[]{"Small", "Medium", "Large", "None"});
         sizes.setBounds(20, 205, 100, 30);
         add(sizes);
 
-        // Quantity
-        qty = new JSpinner(
-                new SpinnerNumberModel(1, 1, 99, 1));
+        qty = new JSpinner(new SpinnerNumberModel(1, 1, 99, 1));
         qty.setBounds(135, 205, 60, 30);
         add(qty);
 
-        // Add to cart
         addBtn = new JButton("Add to Cart");
         addBtn.setBounds(210, 205, 130, 30);
         add(addBtn);
 
-        // Back button
-        back = new JButton("<-----");
-        back.setBounds(20, 5, 90, 25);
-        add(back);
-
-        // Cart
+        cartItems = new ArrayList<>();
         cartArea = new JTextArea();
         cartArea.setEditable(false);
 
@@ -141,7 +121,6 @@ public class mcdoCustomer extends JFrame implements ActionListener {
         cartScroll.setBounds(20, 245, 645, 90);
         add(cartScroll);
 
-        // Total
         totalLabel = new JLabel("Total: P0.00");
         totalLabel.setBounds(20, 340, 200, 25);
         add(totalLabel);
@@ -179,39 +158,39 @@ public class mcdoCustomer extends JFrame implements ActionListener {
         normalBtn = new JButton("Normal Delivery");
         normalBtn.setBounds(20, 475, 180, 30);
         add(normalBtn);
+        
+        back = new JButton("<-----");
+        back.setBounds(20, 0, 80, 20);
+        add(back);
 
         priorityBtn = new JButton("Priority Delivery");
         priorityBtn.setBounds(215, 475, 180, 30);
         add(priorityBtn);
 
         trackbtn = new JButton("Track My Order");
-        trackbtn.setBounds(410, 475, 150, 30);
+        trackbtn.setBounds(400, 475, 150, 35);
         add(trackbtn);
-
-        // Queue
+        
         queueLabel = new JLabel("Delivery Order Queue");
         queueLabel.setBounds(20, 515, 250, 25);
         add(queueLabel);
 
         queueArea = new JTextArea();
         queueArea.setEditable(false);
-        queueArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
 
         queueScroll = new JScrollPane(queueArea);
         queueScroll.setBounds(20, 545, 645, 240);
         add(queueScroll);
 
-        // Register listeners before showing the window.
-        addBtn.addActionListener(this);
-        trackbtn.addActionListener(this);
-        back.addActionListener(this);
-
-        normalBtn.addActionListener(e -> placeOrder(false));
-        priorityBtn.addActionListener(e -> placeOrder(true));
-
-        // Load database information.
         loadMenu();
         refreshQueues();
+        setVisible(true);
+            
+        trackbtn.addActionListener(this);
+        addBtn.addActionListener(this);
+        normalBtn.addActionListener(e -> placeOrder(false));
+        priorityBtn.addActionListener(e -> placeOrder(true));
+        back.addActionListener(this);
     }
 
     @Override
@@ -219,133 +198,71 @@ public class mcdoCustomer extends JFrame implements ActionListener {
 
         if (e.getSource() == addBtn) {
 
-            addToCart();
+            int row = menuTable.getSelectedRow();
 
-        } else if (e.getSource() == trackbtn) {
-
-            trackMyOrder();
-
-        } else if (e.getSource() == back) {
-
-            Orderss previous = new Orderss(customerid);
-            previous.setVisible(true);
-            dispose();
-        }
-    }
-
-    // =========================
-    // ADD FOOD TO CART
-    // =========================
-
-    private void addToCart() {
-
-        int selectedRow = menuTable.getSelectedRow();
-
-        if (selectedRow == -1) {
-            JOptionPane.showMessageDialog(
-                    this, "Please select a food item.");
-            return;
-        }
-
-        // Account for JTable sorting.
-        int row = menuTable.convertRowIndexToModel(selectedRow);
-
-        Object nameValue = menuModel.getValueAt(row, 1);
-        Object priceValue = menuModel.getValueAt(row, 2);
-
-        if (nameValue == null || priceValue == null) {
-            JOptionPane.showMessageDialog(
-                    this, "Invalid menu item.");
-            return;
-        }
-
-        String foodName = nameValue.toString();
-
-        double price;
-
-        try {
-            price = Double.parseDouble(priceValue.toString());
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(
-                    this, "Invalid food price.");
-            return;
-        }
-
-        if (price < 0) {
-            JOptionPane.showMessageDialog(
-                    this, "Food price cannot be negative.");
-            return;
-        }
-
-        int quantity = (Integer) qty.getValue();
-
-        String size = (String) sizes.getSelectedItem();
-
-        if (size == null) {
-            JOptionPane.showMessageDialog(
-                    this, "Please select a food size.");
-            return;
-        }
-
-        double multiplier;
-
-        switch (size) {
-            case "Small":
-                multiplier = 1.0;
-                break;
-
-            case "Medium":
-                multiplier = 1.2;
-                break;
-
-            case "Large":
-                multiplier = 1.5;
-                break;
-
-            case "None":
-                multiplier = 1.0;
-                break;
-
-            default:
+            if (row == -1) {
                 JOptionPane.showMessageDialog(
-                        this, "Invalid food size.");
+                    this, "Please select a food item."
+                );
                 return;
-        }
+            }
 
-        double subtotal = price * multiplier * quantity;
+            String name = menuModel.getValueAt(row, 1).toString();
 
-        String item = quantity + "x " + size + " " + foodName;
+            double price = Double.parseDouble(
+                menuModel.getValueAt(row, 2).toString()
+            );
 
-        cartItems.add(item);
-        cartTotal += subtotal;
+            int quantity = (Integer) qty.getValue();
+            String size = sizes.getSelectedItem().toString();
 
-        cartArea.append(
-                item + " = P"
-                + String.format("%.2f", subtotal)
+            double multiplier = size.equals("Small") ? 1.0
+                              : size.equals("Medium") ? 1.2
+                              : size.equals("Large") ? 1.5
+                              : size.equals("None") ? 1.0
+                              : 1.0;
+
+            double subtotal = price * multiplier * quantity;
+
+            cartItems.add(
+                quantity + "x " + size + " " + name
+            );
+
+            cartTotal += subtotal;
+
+            cartArea.append(
+                quantity + "x " + size + " " + name
+                + " = P" + String.format("%.2f", subtotal)
                 + "\n"
-        );
+            );
 
-        totalLabel.setText(
-                "Total: P" + String.format("%.2f", cartTotal));
+            totalLabel.setText(
+                "Total: P" + String.format("%.2f", cartTotal)
+            );
+        }
+        else if(e.getSource() == trackbtn){
+            trackMyOrder();
+            this.dispose();
+            
+        }else if(e.getSource() == back){
+           Orderss r = new Orderss(customerid);
+           r.setVisible(true);
+           this.dispose();
+        }
     }
-
-    // =========================
-    // LOAD MENU
-    // =========================
 
     private void loadMenu() {
 
         menuModel.setRowCount(0);
 
         String sql =
-                "SELECT food_id, item_name, price FROM menu";
+            "SELECT food_id, item_name, price FROM menu";
 
         try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+             Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-
                 menuModel.addRow(new Object[]{
                     rs.getInt("food_id"),
                     rs.getString("item_name"),
@@ -354,25 +271,16 @@ public class mcdoCustomer extends JFrame implements ActionListener {
             }
 
         } catch (SQLException ex) {
-
             JOptionPane.showMessageDialog(
-                    this,
-                    "Unable to load menu: " + ex.getMessage(),
-                    "Database Error",
-                    JOptionPane.ERROR_MESSAGE
+                this, "Unable to load menu: " + ex.getMessage()
             );
         }
     }
 
-    // =========================
-    // PLACE ORDER
-    // =========================
-
     private void placeOrder(boolean isPriority) {
 
         if (cartItems.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                    this, "Your shopping cart is empty.");
+            JOptionPane.showMessageDialog(this, "Your shopping cart is empty.");
             return;
         }
 
@@ -380,330 +288,152 @@ public class mcdoCustomer extends JFrame implements ActionListener {
         String customerPhone = phone.getText().trim();
         String deliveryAddress = address.getText().trim();
 
-        if (name.isEmpty()
-                || customerPhone.isEmpty()
-                || deliveryAddress.isEmpty()) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Please enter your name, phone number "
-                    + "and delivery address.");
-            return;
-        }
-
-        if (!customerPhone.matches("[0-9+\\- ]{7,20}")) {
-            JOptionPane.showMessageDialog(
-                    this, "Please enter a valid phone number.");
-            return;
-        }
-
-        if (cartTotal <= 0) {
-            JOptionPane.showMessageDialog(
-                    this, "Invalid order total.");
+        if (name.isEmpty() || customerPhone.isEmpty()|| deliveryAddress.isEmpty()) {
+            JOptionPane.showMessageDialog(this,"Please enter your name, phone number and delivery address.");
             return;
         }
 
         String items = String.join(", ", cartItems);
-
+        int level = isPriority ? 0 : 1;
         String type = isPriority ? "PRIORITY" : "NORMAL";
 
-        int savedOrderId = saveOrderDB(
-                items, deliveryAddress, cartTotal, type);
-
-        if (savedOrderId == -1) {
-            return;
+          Order order = new Order(0, items, cartTotal, level, type, name, customerPhone, deliveryAddress);
+          
+          int saveOrderid = saveOrderDB(order);
+          if(saveOrderid == -1){
+              return;
+          }
+          
+          order.orderNo = saveOrderid;
+          
+        if (isPriority) {
+            priorityQueue.offer(order);
+        } else {
+            normalQueue.offer(order);
         }
 
-        JOptionPane.showMessageDialog(
-                this,
-                "Order placed successfully!\n"
-                + "Order Number: #" + savedOrderId + "\n"
-                + "Delivery Type: " + type + "\n"
-                + "Total: P" + String.format("%.2f", cartTotal),
-                "Order Successful",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+        JOptionPane.showMessageDialog(this,"Order placed successfully!\n"+ "Order Number: #" + order.orderNo+ "\nDelivery Type: " + type+ "\nTotal: P" + String.format("%.2f", order.total));
 
-        // Clear cart only after successful database insertion.
         cartItems.clear();
         cartTotal = 0;
 
         cartArea.setText("");
         totalLabel.setText("Total: P0.00");
 
-        qty.setValue(1);
-        sizes.setSelectedIndex(0);
-
         refreshQueues();
     }
 
-    // =========================
-    // SAVE ORDER TO DATABASE
-    // =========================
-
-    private int saveOrderDB(
-            String items,
-            String deliveryAddress,
-            double total,
-            String type) {
-
-        String sql =
-                "INSERT INTO orders "
-                + "(orderid, items, address, total, status, type) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
-
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(
-                     sql, Statement.RETURN_GENERATED_KEYS)) {
-
-            ps.setInt(1, customerid);
-            ps.setString(2, items);
-            ps.setString(3, deliveryAddress);
-            ps.setDouble(4, total);
-            ps.setString(5, "Pending");
-            ps.setString(6, type);
-
-            int affectedRows = ps.executeUpdate();
-
-            if (affectedRows == 0) {
-                JOptionPane.showMessageDialog(
-                        this, "Order was not saved.");
-                return -1;
-            }
-
-            try (ResultSet rs = ps.getGeneratedKeys()) {
-
-                if (rs.next()) {
-                    return rs.getInt(1);
-                }
-            }
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Order saved, but the generated order ID "
-                    + "could not be retrieved."
-            );
-
-        } catch (SQLException ex) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Unable to save order: " + ex.getMessage(),
-                    "Database Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
-        }
-
-        return -1;
-    }
-
-    // =========================
-    // REFRESH DATABASE QUEUES
-    // =========================
-
     private void refreshQueues() {
 
-        String sql =
-                "SELECT orderid, customerid, items, address, "
-                + "total, status, type "
-                + "FROM orders "
-                + "ORDER BY orderid ASC";
+        StringBuilder sb = new StringBuilder();
 
-        List<Order> priorityOrders = new ArrayList<>();
-        List<Order> normalOrders = new ArrayList<>();
+        sb.append("PRIORITY DELIVERY QUEUE\n");
 
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        PriorityQueue<Order> copy =
+            new PriorityQueue<>(priorityQueue);
 
-            while (rs.next()) {
-
-                String type = rs.getString("type");
-
-                Order order = new Order(
-                        rs.getInt("orderid"),
-                        rs.getInt("customerid"),
-                        rs.getString("items"),
-                        rs.getString("address"),
-                        type,
-                        rs.getString("status"),
-                        rs.getDouble("total")
-                );
-
-                if ("PRIORITY".equalsIgnoreCase(type)) {
-                    priorityOrders.add(order);
-
-                } else if ("NORMAL".equalsIgnoreCase(type)) {
-                    normalOrders.add(order);
-                }
-            }
-
-            // Priority orders first, then normal orders.
-            priorityOrders.sort(
-                    Comparator.comparingInt(o -> o.orderNo));
-
-            normalOrders.sort(
-                    Comparator.comparingInt(o -> o.orderNo));
-
-            StringBuilder sb = new StringBuilder();
-
-            sb.append("========== PRIORITY DELIVERY QUEUE ==========\n\n");
-
-            if (priorityOrders.isEmpty()) {
-                sb.append("No priority orders.\n");
-            } else {
-                for (Order order : priorityOrders) {
-                    sb.append(order).append("\n");
-                }
-            }
-
-            sb.append("\n========== NORMAL DELIVERY QUEUE ==========\n\n");
-
-            if (normalOrders.isEmpty()) {
-                sb.append("No normal orders.\n");
-            } else {
-                for (Order order : normalOrders) {
-                    sb.append(order).append("\n");
-                }
-            }
-
-            queueArea.setText(sb.toString());
-            queueArea.setCaretPosition(0);
-
-        } catch (SQLException ex) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Unable to refresh delivery queue: "
-                    + ex.getMessage(),
-                    "Database Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
+        while (!copy.isEmpty()) {
+            sb.append(copy.poll()).append("\n");
         }
+
+        sb.append("\nNORMAL DELIVERY QUEUE\n");
+
+        for (Order o : normalQueue) {
+            sb.append(o).append("\n");
+        }
+
+        queueArea.setText(sb.toString());
     }
-
-    // =========================
-    // TRACK MY ORDER
-    // =========================
-
+    
+    private int saveOrderDB(Order order){
+     String sql = "INSERT INTO orders ("
+             + "customerid, items, address, "
+             + "total, status, type) VALUES (?, ?, ?, ?, ?, ?) ";  
+             
+             try (Connection c = DBConnection.getConnection();
+                 PreparedStatement p = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);){
+                 
+                 
+                p.setInt(1, customerid);
+                p.setString(2, order.items);
+                p.setString(3, order.address);
+                p.setDouble(4, order.total);
+                p.setString(5, "Pending");
+                p.setString(6, order.type);
+                 
+                p.executeUpdate();
+                
+                try (ResultSet rs = p.getGeneratedKeys()){;
+                if(rs.next()){
+                    return rs.getInt(1);
+                }
+            } 
+             }catch(SQLException ex){
+                 JOptionPane.showMessageDialog(this, "Unable to save order: " + ex.getMessage());
+             }
+             return -1;
+    }
+    
     private void trackMyOrder() {
+        
+        String input = JOptionPane.showInputDialog(this,"Enter your Order ID:");
 
-        String sql =
-                "SELECT orderid, items, total, status, type "
-                + "FROM orders "
-                + "WHERE customerid = ? "
-                + "ORDER BY orderid DESC";
-
-        List<Integer> orderIds = new ArrayList<>();
-        List<String> orderOptions = new ArrayList<>();
-
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setInt(1, customerid);
-
-            try (ResultSet rs = ps.executeQuery()) {
-
-                while (rs.next()) {
-
-                    int id = rs.getInt("orderid");
-
-                    String items = rs.getString("items");
-                    double total = rs.getDouble("total");
-                    String status = rs.getString("status");
-                    String type = rs.getString("type");
-
-                    orderIds.add(id);
-
-                    String details =
-                            "Order #" + id
-                            + " | " + type
-                            + " | " + status
-                            + " | " + items
-                            + " | P" + String.format("%.2f", total);
-
-                    orderOptions.add(details);
-                }
-            }
-
-            if (orderIds.isEmpty()) {
-
-                JOptionPane.showMessageDialog(
-                        this,
-                        "You don't have any orders to track.",
-                        "Order Tracking",
-                        JOptionPane.INFORMATION_MESSAGE
-                );
-
-                return;
-            }
-
-            int selectedIndex = JOptionPane.showOptionDialog(
-                    this,
-                    "Select the order you want to track:",
-                    "Track My Order",
-                    JOptionPane.DEFAULT_OPTION,
-                    JOptionPane.QUESTION_MESSAGE,
-                    null,
-                    orderOptions.toArray(),
-                    orderOptions.get(0)
-            );
-
-            if (selectedIndex < 0
-                    || selectedIndex >= orderIds.size()) {
-                return;
-            }
-
-            int selectedOrderId = orderIds.get(selectedIndex);
-
-            String trackSQL =
-                    "SELECT status FROM orders "
-                    + "WHERE orderid = ? AND customerid = ?";
-
-            try (PreparedStatement trackPS =
-                    con.prepareStatement(trackSQL)) {
-
-                trackPS.setInt(1, selectedOrderId);
-                trackPS.setInt(2, customerid);
-
-                try (ResultSet trackRS = trackPS.executeQuery()) {
-
-                    if (trackRS.next()) {
-
-                        String status = trackRS.getString("status");
-
-                        JOptionPane.showMessageDialog(
-                                this,
-                                "Order Number: #" + selectedOrderId
-                                + "\nYour Order Status: " + status,
-                                "Order Tracking",
-                                JOptionPane.INFORMATION_MESSAGE
-                        );
-
-                        MapClass map =new MapClass(customerid, selectedOrderId);
-                        map.setVisible(true);
-                        dispose();
-
-                    } else {
-
-                        JOptionPane.showMessageDialog(
-                                this,
-                                "Order not found. Please try again.",
-                                "Tracking Error",
-                                JOptionPane.WARNING_MESSAGE
-                        );
-                    }
-                }
-            }
-
-        } catch (SQLException ex) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Unable to track order: " + ex.getMessage(),
-                    "Database Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
-        }
+        if (input == null || input.trim().isEmpty()) {
+        return;
     }
+
+    try {
+        int orderId = Integer.parseInt(input.trim());
+
+        String sql = "SELECT status FROM orders "
+                + "WHERE orderid = ? AND customerid = ?";
+
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement p = c.prepareStatement(sql)) {
+
+            p.setInt(1, orderId);
+            p.setInt(2, customerid);
+
+            try (ResultSet rs = p.executeQuery()) {
+                if (rs.next()) {
+                    String status = rs.getString("status");
+    
+                    // Keep the existing order tracking function
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Order ID: " + orderId
+                            + "\nStatus: " + status,
+                            "Order Tracking",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+
+                    // Open Mapclass after finding the order
+                    MapClass map = new MapClass(customerid, orderId);
+                    map.setVisible(true);
+
+                } else {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Order ID not found.",
+                            "Order Tracking",
+                            JOptionPane.WARNING_MESSAGE
+                    );
+                }
+            }
+        }
+
+    } catch (NumberFormatException ex) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Please enter a valid numeric Order ID."
+        );
+
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Unable to track order: " + ex.getMessage()
+        );
+    }
+}
+
 }
