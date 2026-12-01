@@ -1,5 +1,6 @@
 package com.mycompany.fooddelivery;
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
@@ -73,6 +74,66 @@ public class register extends JFrame implements ActionListener{
         
         create.addActionListener(this);
         back.addActionListener(this);
+        
+        Color peach = new Color(250, 232, 210);
+        Color white = Color.WHITE;
+        Color dark = new Color(28, 33, 39);
+        Color orange = new Color(224, 90, 43);
+        Color light = new Color(248, 250, 252);
+        Color line = new Color(224, 229, 235);
+        
+        getContentPane().setBackground(peach);
+        
+        panel.setBounds(50,50,500,440);
+        panel.setBackground(white);
+        panel.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        JLabel title = new JLabel("Create Account",SwingConstants.CENTER);
+        title.setBounds(0, 60, 500, 35);
+        title.setFont(new Font("SansSerif", Font.BOLD, 22));
+        title.setForeground(dark);
+        panel.add(title);
+        
+        username.setBounds(40,125,165,32);
+        username.setFont(new Font("SansSerif",Font.BOLD,14));
+        username.setForeground(dark);
+        
+        password.setBounds(40,175,165,32);
+        password.setFont(new Font("SansSerif",Font.BOLD,14));
+        password.setForeground(dark);
+        
+        again.setBounds(40,225,165,32);
+        again.setFont(new Font("SansSerif",Font.BOLD,14));
+        again.setForeground(dark);
+        
+        user.setBounds(215,125,225,32);
+        user.setFont(new Font("SansSerif",Font.BOLD,14));
+        user.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),BorderFactory.createEmptyBorder(0,8,0,8)));
+      
+        pass.setBounds(215,175,225,32);
+        pass.setFont(new Font("SansSerif",Font.BOLD,14));
+        pass.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),BorderFactory.createEmptyBorder(0,8,0,8)));
+     
+        confirm.setBounds(215,225,225,32);
+        confirm.setFont(new Font("SansSerif",Font.BOLD,14));
+        confirm.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),BorderFactory.createEmptyBorder(0,8,0,8)));
+        
+        create.setBounds(175,295,160,42);
+        create.setFont(new Font("SansSerif", Font.BOLD, 14));
+        create.setBackground(orange);
+        create.setForeground(white);
+        create.setOpaque(true);
+        create.setFocusPainted(false);
+        create.setBorderPainted(false);
+        
+        back.setBounds(20,20,75,30);
+        back.setFont(new Font("SansSerif", Font.BOLD, 14));
+        back.setBackground(light);
+        back.setForeground(white);
+        back.setOpaque(true);
+        back.setFocusPainted(false);
+        back.setBorder(BorderFactory.createLineBorder(line,1,true));
+         
     }
 
     @Override

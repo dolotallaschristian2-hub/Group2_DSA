@@ -90,6 +90,96 @@ public class profile extends JFrame implements ActionListener {
         logout.addActionListener(this);
         id.addActionListener(this);
         history.addActionListener(this);
+        
+        Color peach = new Color(250, 232, 210);
+        Color white = Color.WHITE;
+        Color dark = new Color(28, 33, 39);
+        Color orange = new Color(224, 90, 43);
+        Color light = new Color(248, 250, 252);
+        Color line = new Color(224, 229, 235);
+        
+        getContentPane().setBackground(peach);
+        
+        set.setBounds(180,20,350,35);
+        set.setFont(new Font("SansSerif", Font.BOLD,22));
+        set.setForeground(dark);
+        
+        side.setBackground(white);
+        side.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        home.setBounds(20, 30, 110, 40);
+        home.setFont(new Font("SansSerif", Font.BOLD, 14));
+        home.setBackground(light);
+        home.setForeground(dark);
+        home.setOpaque(true);
+        home.setFocusPainted(false);
+        home.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        browse.setBounds(20, 110, 110, 40);
+        browse.setFont(new Font("SansSerif", Font.BOLD, 14));
+        browse.setBackground(light);
+        browse.setForeground(dark);
+        browse.setOpaque(true);
+        browse.setFocusPainted(false);
+        browse.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        orders.setBounds(20, 190, 110, 40);
+        orders.setFont(new Font("SansSerif", Font.BOLD, 14));
+        orders.setBackground(light);
+        orders.setForeground(dark);
+        orders.setOpaque(true);
+        orders.setFocusPainted(false);
+        orders.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        profile.setBounds(20, 270, 110, 40);
+        profile.setFont(new Font("SansSerif", Font.BOLD, 14));
+        profile.setBackground(orange);
+        profile.setForeground(dark);
+        profile.setOpaque(true);
+        profile.setFocusPainted(false);
+        profile.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        settings.setBounds(20, 340, 110, 40);
+        settings.setFont(new Font("SansSerif", Font.BOLD, 14));
+        settings.setBackground(light);
+        settings.setForeground(dark);
+        settings.setOpaque(true);
+        settings.setFocusPainted(false);
+        settings.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        logout.setBounds(20, 420, 110, 40);
+        logout.setFont(new Font("SansSerif", Font.BOLD, 14));
+        logout.setBackground(light);
+        logout.setForeground(dark);
+        logout.setOpaque(true);
+        logout.setFocusPainted(false);
+        logout.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        JPanel box = new JPanel();
+        box.setLayout(null);
+        box.setBounds(180,60,350,450);
+        box.setBackground(white);
+        box.setBorder(BorderFactory.createLineBorder(line,1,true));
+        add(box);
+        
+        id.setBounds(75, 105, 200, 45);
+        id.setFont(new Font("SansSerif", Font.BOLD, 14));
+        id.setBackground(light);
+        id.setForeground(dark);
+        id.setOpaque(true);
+        id.setFocusPainted(false);
+        id.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        box.add(id);        
+        
+        history.setBounds(75, 105, 200, 45);
+        history.setFont(new Font("SansSerif", Font.BOLD, 14));
+        history.setBackground(light);
+        history.setForeground(dark);
+        history.setOpaque(true);
+        history.setFocusPainted(false);
+        history.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        box.add(history);
+        
     }
 
     @Override

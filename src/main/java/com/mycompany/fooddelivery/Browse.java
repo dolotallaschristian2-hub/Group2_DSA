@@ -163,7 +163,145 @@ public class Browse extends JFrame implements ActionListener{
         profile.addActionListener(this);
         logout.addActionListener(this);
         
-    }
+        Color peach = new Color(250, 232, 210);
+        Color white = Color.WHITE;
+        Color dark = new Color(28, 33, 39);
+        Color orange = new Color(224, 90, 43);
+        Color light = new Color(248, 250, 252);
+        Color line = new Color(224, 229, 235);
+        Color muted = new Color(120,126,134);
+        
+        getContentPane().setBackground(peach);
+        
+        title.setBounds(170, 20, 400, 35);
+        title.setFont(new Font("SansSerif", Font.BOLD, 22));
+        title.setForeground(dark);
+        
+        panel.setBackground(white);
+        panel.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        home.setBounds(20, 30, 110, 40);
+        home.setFont(new Font("SansSerif", Font.BOLD, 14));
+        home.setBackground(light);
+        home.setForeground(dark);
+        home.setOpaque(true);
+        home.setFocusPainted(false);
+        home.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        browse.setBounds(20, 110, 110, 40);
+        browse.setFont(new Font("SansSerif", Font.BOLD, 14));
+        browse.setBackground(orange);
+        browse.setForeground(white);
+        browse.setOpaque(true);
+        browse.setFocusPainted(false);
+        browse.setBorderPainted(false);
+        
+        orders.setBounds(20, 190, 110, 40);
+        orders.setFont(new Font("SansSerif", Font.BOLD, 14));
+        orders.setBackground(light);
+        orders.setForeground(dark);
+        orders.setOpaque(true);
+        orders.setFocusPainted(false);
+        orders.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        profile.setBounds(20, 270, 110, 40);
+        profile.setFont(new Font("SansSerif", Font.BOLD, 14));
+        profile.setBackground(light);
+        profile.setForeground(dark);
+        profile.setOpaque(true);
+        profile.setFocusPainted(false);
+        profile.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        settings.setBounds(20, 340, 110, 40);
+        settings.setFont(new Font("SansSerif", Font.BOLD, 14));
+        settings.setBackground(light);
+        settings.setForeground(dark);
+        settings.setOpaque(true);
+        settings.setFocusPainted(false);
+        settings.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        logout.setBounds(20, 420, 110, 40);
+        logout.setFont(new Font("SansSerif", Font.BOLD, 14));
+        logout.setBackground(light);
+        logout.setForeground(dark);
+        logout.setOpaque(true);
+        logout.setFocusPainted(false);
+        logout.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        pan1.setBackground(white);
+        pan1.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        pan2.setBackground(white);
+        pan2.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        pan3.setBackground(white);
+        pan3.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        MCDO.setBounds(30, 15, 220, 30);
+        MCDO.setFont(new Font("SansSerif", Font.BOLD,16));
+        MCDO.setForeground(dark);
+        
+        pricemc.setBounds(30, 45, 80, 25);
+        pricemc.setFont(new Font("SansSerif", Font.BOLD,16));
+        pricemc.setForeground(orange);
+        
+        infomc.setBounds(30, 75, 350, 25);
+        infomc.setFont(new Font("SansSerif", Font.BOLD,13));
+        infomc.setForeground(muted);
+        
+        mcdo.setBounds(20, 420, 110, 40);
+        mcdo.setFont(new Font("SansSerif", Font.BOLD, 14));
+        mcdo.setBackground(orange);
+        mcdo.setForeground(dark);
+        mcdo.setOpaque(true);
+        mcdo.setFocusPainted(false);
+        mcdo.setBorderPainted(false);
+        
+        JOL.setBounds(30,15,220,30);
+        JOL.setFont(new Font("SansSerif", Font.BOLD,16));
+        JOL.setForeground(dark);
+        
+        pricejol.setBounds(30,45,80,25);
+        pricejol.setFont(new Font("SansSerif", Font.BOLD,16));
+        pricejol.setForeground(orange);
+        
+        infojol.setBounds(30,75,350,25);
+        infojol.setFont(new Font("SansSerif", Font.BOLD,16));
+        infojol.setForeground(muted);
+        
+        jol.setBounds(20, 420, 110, 40);
+        jol.setFont(new Font("SansSerif", Font.BOLD, 14));
+        jol.setBackground(orange);
+        jol.setForeground(dark);
+        jol.setOpaque(true);
+        jol.setFocusPainted(false);
+        jol.setBorderPainted(false);
+        
+        MANG.setBounds(30,15,220,30);
+        MANG.setFont(new Font("SansSerif", Font.BOLD,16));
+        MANG.setForeground(dark);
+        
+        pricemang.setBounds(30, 45, 80, 25);
+        pricemang.setFont(new Font("SansSerif", Font.BOLD, 16));
+        pricemang.setForeground(orange);
+        
+        infomang.setBounds(30, 75, 350, 25);
+        infomang.setFont(new Font("SansSerif", Font.BOLD, 16));
+        infomang.setForeground(muted);
+        
+        mang.setBounds(260, 20, 130, 36);
+        mang.setFont(new Font("SansSerif", Font.BOLD, 14));
+        mang.setBackground(orange);
+        mang.setForeground(white);
+        mang.setOpaque(true);
+        mang.setFocusPainted(false);
+        mang.setBorderPainted(false);
+        
+        
+        
+        
+        
+    }   
 
     @Override
     public void actionPerformed(ActionEvent e) {

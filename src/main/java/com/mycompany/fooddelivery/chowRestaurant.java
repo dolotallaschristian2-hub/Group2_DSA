@@ -1,5 +1,6 @@
 package com.mycompany.fooddelivery;
 
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -59,6 +60,76 @@ public class chowRestaurant extends JFrame implements ActionListener {
         menuadd.addActionListener(this);
         delivered.addActionListener(this);
         back.addActionListener(this);
+        
+        Color peach = new Color(250, 232, 210);
+        Color white = Color.WHITE;
+        Color dark = new Color(28, 33, 39);
+        Color orange = new Color(224, 90, 43);
+        Color light = new Color(248, 250, 252);
+        Color line = new Color(224, 229, 235);
+        
+        getContentPane().setBackground(peach);
+        
+        JPanel box = new JPanel();
+        box.setLayout(null);
+        box.setBounds(30,50,540,490);
+        box.setBackground(white);
+        box.setBorder(BorderFactory.createLineBorder(line,1,true));
+        add(box);
+        
+        back.setBounds(20, 20, 75, 30);
+        back.setFont(new Font("SansSerif", Font.BOLD, 14));
+        back.setBackground(light);
+        back.setForeground(dark);
+        back.setOpaque(true);
+        back.setFocusPainted(false);
+        back.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        box.add(back);
+        
+        label.setBounds(0,20,540,35);
+        label.setFont(new Font("SansSerif", Font.BOLD,22));
+        label.setForeground(dark);
+        box.add(label);
+        
+        orders.setBounds(40,75,100,25);
+        orders.setFont(new Font("SansSerif", Font.BOLD,22));
+        orders.setForeground(dark);
+        box.add(orders);
+        
+        scroll.setBounds(30,105,480,280);
+        scroll.setBorder(BorderFactory.createLineBorder(line,1,true));
+        list.setFont(new Font("SansSerif",Font.PLAIN,13));
+        list.setForeground(dark);
+        list.setSelectionBackground(orange);
+        list.setSelectionForeground(white);
+        box.add(scroll);
+        
+        shows.setBounds(30,410,160,42);
+        shows.setFont(new Font("SansSerif", Font.BOLD, 14));
+        shows.setBackground(light);
+        shows.setForeground(dark);
+        shows.setOpaque(true);
+        shows.setFocusPainted(false);
+        shows.setBorderPainted(false);
+        box.add(shows);
+        
+        menuadd.setBounds(200,410,150,42);
+        menuadd.setFont(new Font("SansSerif", Font.BOLD, 14));
+        menuadd.setBackground(light);
+        menuadd.setForeground(dark);
+        menuadd.setOpaque(true);
+        menuadd.setFocusPainted(false);
+        menuadd.setBorderPainted(false);
+        box.add(menuadd);
+        
+        delivered.setBounds(360,410,150,42);
+        delivered.setFont(new Font("SansSerif", Font.BOLD, 14));
+        delivered.setBackground(orange);
+        delivered.setForeground(white);
+        delivered.setOpaque(true);
+        delivered.setFocusPainted(false);
+        delivered.setBorderPainted(false);
+        box.add(delivered   );
     }
 
     @Override

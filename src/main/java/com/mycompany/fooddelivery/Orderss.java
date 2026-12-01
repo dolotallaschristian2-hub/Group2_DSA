@@ -2,6 +2,7 @@ package com.mycompany.fooddelivery;
 
 import java.awt.Color;
 import java.awt.Font;
+import static java.awt.SystemColor.text;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
@@ -111,6 +112,103 @@ public class Orderss extends JFrame implements ActionListener{
         jol.addActionListener(this);
         mang.addActionListener(this);
         chow.addActionListener(this);
+        
+        Color peach = new Color(250, 232, 210);
+        Color white = Color.WHITE;
+        Color dark = new Color(28, 33, 39);
+        Color orange = new Color(224, 90, 43);
+        Color light = new Color(248, 250, 252);
+        Color line = new Color(224, 229, 235);
+        
+        setTitle("Bain N Eat - Orders");
+        getContentPane().setBackground(peach);
+        
+        set.setBounds(180,20,350,35);
+        set.setFont(new Font("SansSerif", Font.BOLD,22));
+        set.setForeground(dark);
+        
+        side.setBackground(white);
+        side.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        home.setBounds(20,30,110,40);
+        home.setFont(new Font("SansSerif", Font.BOLD, 14));
+        home.setBackground(white);
+        home.setForeground(dark);
+        home.setOpaque(true);
+        home.setFocusPainted(false);
+        home.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        browse.setBounds(20,110,110,40);
+        browse.setFont(new Font("SansSerif", Font.BOLD, 14));
+        browse.setBackground(white);
+        browse.setForeground(dark);
+        browse.setOpaque(true);
+        browse.setFocusPainted(false);
+        browse.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        orders.setBounds(20,190,110,40);
+        orders.setFont(new Font("SansSerif", Font.BOLD, 14));
+        orders.setBackground(orange);
+        orders.setForeground(dark);
+        orders.setOpaque(true);
+        orders.setFocusPainted(false);
+        orders.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        profile.setBounds(20,270,110,40);
+        profile.setFont(new Font("SansSerif", Font.BOLD, 14));
+        profile.setBackground(white);
+        profile.setForeground(dark);
+        profile.setOpaque(true);
+        profile.setFocusPainted(false);
+        profile.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        settings.setBounds(20,340,110,40);
+        settings.setFont(new Font("SansSerif", Font.BOLD, 14));
+        settings.setBackground(white);
+        settings.setForeground(dark);
+        settings.setOpaque(true);
+        settings.setFocusPainted(false);
+        settings.setBorder(BorderFactory.createLineBorder(line,1,true));
+                
+        logout.setBounds(20,420,110,40);
+        logout.setFont(new Font("SansSerif", Font.BOLD, 14));
+        logout.setBackground(white);
+        logout.setForeground(dark);
+        logout.setOpaque(true);
+        logout.setFocusPainted(false);
+        logout.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        panel.setBackground(orange);
+        panel.setBorder(BorderFactory.createLineBorder(line, 1, true));            
+        
+        mcdo.setFont(new Font("SansSerif", Font.BOLD, 14));
+        mcdo.setBackground(white);
+        mcdo.setForeground(dark);
+        mcdo.setOpaque(true);
+        mcdo.setFocusPainted(false);
+        mcdo.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        jol.setFont(new Font("SansSerif", Font.BOLD, 14));
+        jol.setBackground(white);
+        jol.setForeground(dark);
+        jol.setOpaque(true);
+        jol.setFocusPainted(false);
+        jol.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        mang.setFont(new Font("SansSerif", Font.BOLD, 14));
+        mang.setBackground(white);
+        mang.setForeground(dark);
+        mang.setOpaque(true);
+        mang.setFocusPainted(false);
+        mang.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        chow.setFont(new Font("SansSerif", Font.BOLD, 14));
+        chow.setBackground(white);
+        chow.setForeground(dark);
+        chow.setOpaque(true);
+        chow.setFocusPainted(false);
+        chow.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
     }
 
     @Override
@@ -166,7 +264,7 @@ public class Orderss extends JFrame implements ActionListener{
             chowCustomer c = new chowCustomer(customerid);
             c.setVisible(true);
             this.dispose();
-        }
+        }   
        
     }    
 }

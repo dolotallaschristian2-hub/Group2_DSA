@@ -170,6 +170,120 @@ public class Homepage extends JFrame implements ActionListener {
         jollibee.addActionListener(this);
         manginasal.addActionListener(this);
         chowking.addActionListener(this);
+        
+        Color peach = new Color(250, 232, 210);
+        Color white = Color.WHITE;
+        Color dark = new Color(28, 33, 39);
+        Color orange = new Color(224, 90, 43);
+        Color light = new Color(248, 250, 252);
+        Color line = new Color(224, 229, 235);
+        
+        getContentPane().setBackground(peach);
+        main.setBackground(peach);
+        
+        sidebar.setBounds(0,0,150,600);
+        sidebar.setBackground(white);
+        sidebar.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        home.setBounds(20, 30, 110, 40);
+        home.setFont(new Font("SansSerif", Font.BOLD, 14));
+        home.setBackground(orange);
+        home.setForeground(white);
+        home.setOpaque(true);
+        home.setFocusPainted(false);
+        home.setBorderPainted(false);
+        
+        browse.setBounds(20, 110, 110, 40);
+        browse.setFont(new Font("SansSerif", Font.BOLD, 14));
+        browse.setBackground(light);
+        browse.setForeground(dark);
+        browse.setOpaque(true);
+        browse.setFocusPainted(false);
+        browse.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        orders.setBounds(20, 190, 110, 40);
+        orders.setFont(new Font("SansSerif", Font.BOLD, 14));
+        orders.setBackground(light);
+        orders.setForeground(dark);
+        orders.setOpaque(true);
+        orders.setFocusPainted(false);
+        orders.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        profile.setBounds(20, 270, 110, 40);
+        profile.setFont(new Font("SansSerif", Font.BOLD, 14));
+        profile.setBackground(light);
+        profile.setForeground(dark);
+        profile.setOpaque(true);
+        profile.setFocusPainted(false);
+        profile.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        settings.setBounds(20, 340, 110, 40);
+        settings.setFont(new Font("SansSerif", Font.BOLD, 14));
+        settings.setBackground(light);
+        settings.setForeground(dark);
+        settings.setOpaque(true);
+        settings.setFocusPainted(false);
+        settings.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        logout.setBounds(20, 420, 110, 40);
+        logout.setFont(new Font("SansSerif", Font.BOLD, 14));
+        logout.setBackground(light);
+        logout.setForeground(dark);
+        logout.setOpaque(true);
+        logout.setFocusPainted(false);
+        logout.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        
+        lblDashboard.setBounds(30,15,170,40);
+        lblDashboard.setFont(new Font("SansSerif",Font.BOLD,22));
+        lblDashboard.setForeground(dark);
+        
+        search.setBounds(200, 18, 220, 32);
+        search.setFont(new Font("SansSerif", Font.PLAIN,14));
+        search.setForeground(new Color(120,126,134));
+        search.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),BorderFactory.createEmptyBorder(0, 8, 0, 8)));
+        
+        banner.setBackground(orange);
+        bannerTitle.setFont(new Font("SansSerif",Font.BOLD,18));
+        
+        banner2.setBackground(white);
+        banner2.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        mcdo.setBounds(25,65,130,30);  
+        mcdo.setFont(new Font("SansSerif", Font.BOLD, 14));
+        mcdo.setBackground(white);
+        mcdo.setForeground(dark);
+        mcdo.setOpaque(true);
+        mcdo.setFocusPainted(false);
+        mcdo.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        jollibee.setBounds(25,110,130,30);  
+        jollibee.setFont(new Font("SansSerif", Font.BOLD, 14));
+        jollibee.setBackground(white);
+        jollibee.setForeground(dark);
+        jollibee.setOpaque(true);
+        jollibee.setFocusPainted(false);
+        jollibee.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        manginasal.setBounds(195,65,130,30);  
+        manginasal.setFont(new Font("SansSerif", Font.BOLD, 14));
+        manginasal.setBackground(white);
+        manginasal.setForeground(dark);
+        manginasal.setOpaque(true);
+        manginasal.setFocusPainted(false);
+        manginasal.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+        chowking.setBounds(195,110,130,30);  
+        chowking.setFont(new Font("SansSerif", Font.BOLD, 14));
+        chowking.setBackground(white);
+        chowking.setForeground(dark);
+        chowking.setOpaque(true);
+        chowking.setFocusPainted(false);
+        chowking.setBorder(BorderFactory.createLineBorder(line,1,true));
+        
+       
+        
+        
+        
     }
 
     // SIDEBAR BUTTON DESIGN
