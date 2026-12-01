@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 import java.util.*;
+import java.sql.*;
 
 public class MapClass extends JFrame implements ActionListener{
     private final int customerId;
@@ -15,9 +16,11 @@ public class MapClass extends JFrame implements ActionListener{
     private JComboBox<String> loc;
     private JTextArea text;
     private JScrollPane sc;
+    private final int orderId;
     
-    MapClass(int customerId){
+    MapClass(int customerId, int orderId){
         this.customerId = customerId;
+        this.orderId = orderId;
         
         setTitle("Bai N Eat - Restaurant Location");
         setSize(600, 650);
@@ -34,14 +37,11 @@ public class MapClass extends JFrame implements ActionListener{
         deliveryRoute.addRoad("Biñan City Hall", "Customer Location A", 1.5);
         deliveryRoute.addRoad("Biñan Plaza", "Customer Location A", 2.0);
         deliveryRoute.addRoad(resName, "PUP Biñan- CITE", 2.5);
-        
+        deliveryRoute.addRoad("Biñan Plaza", "Santo Tomas", 2.0);
+        deliveryRoute.addRoad("Biñan City Hall", "Santo Tomas", 1.5);
+
         loc = new JComboBox<>();
-        
-        loc.addItem("Biñan Plaza");
-        loc.addItem("Biñan City Hall");
-        loc.addItem("PUP Biñan- CITE");
-        loc.addItem("Customer Location A");
-        
+        loadCustomerAdd();
         loc.setBounds(180, 430, 200, 25);
         add(loc);
         
@@ -96,15 +96,46 @@ public class MapClass extends JFrame implements ActionListener{
             m.setVisible(true);
             this.dispose();
         }else if(e.getSource() == route){
-            String start = resName;
-            String destination = (String)loc.getSelectedItem();
-            LinkedList<String> shortestPath = deliveryRoute.Shortestroute(start, destination);
+            String address = (String)loc.getSelectedItem();
             
-            if(shortestPath == null){
-                text.setText("No Available Route");
-            }else {
-                text.setText("Shortest Delivery Route: \n" + String.join("--->", shortestPath));
-            }
+                if(address == null){
+                JOptionPane.showMessageDialog(this, "No Delivery Address Found");
+                return;
+                }
+            
+            String destination = "";
+            
+                if(address.toLowerCase().contains("san antonio")){
+                    destination = "San Antonio";
+                }
+                else if(address.toLowerCase().contains("santo tomas")|| address.toLowerCase().contains("sto.tomas")){
+                    destination = "Santo Tomas";
+                }
+                else if(address.toLowerCase().contains("pup cite") || address.toLowerCase().contains("canlalay")){
+                    destination = "Pup Cite";
+                }
+                else if(address.toLowerCase().contains("pup") || address.toLowerCase().contains("zapote")){
+                    destination = "Pup Main";
+                }   
+                else if(address.toLowerCase().contains("plaza") || address.toLowerCase().contains("poblacion")){
+                    destination = resLoc;
+                }
+                if(destination.isEmpty()){
+                    text.setText("Location is not Supported Yet");
+                    return;
+                }
+                
+                LinkedList<String> shortestPath = deliveryRoute.Shortestroute(resName, destination);
+                
+                if(shortestPath == null){
+                    text.setText("No Available Route");
+                }else{
+                    double distance = deliveryRoute.getDistance(resName, destination);
+                    
+                    text.setText("Shortest Route:\n "
+                            + String.join("---->", shortestPath)
+                            + "\n Total Distance: " + distance + "km");
+                }
         }
     }
     
@@ -179,7 +210,29 @@ public class MapClass extends JFrame implements ActionListener{
             g2.dispose();
         }
     }
-    
+   private void loadCustomerAdd(){
+       String sql = "SELECT address FROM orders "
+               + "WHERE customerid = ? AND orderid = ?";
+       
+       try(Connection c = DBConnection.getConnection();
+               PreparedStatement pse = c.prepareStatement(sql)){
+           
+            pse.setInt(1, customerId);
+            pse.setInt(2, orderId);
+
+            try(ResultSet rs = pse.executeQuery()){
+                if(rs.next()){
+                    String cust = rs.getString("address");
+                    loc.addItem(cust);
+                }else{
+                    JOptionPane.showMessageDialog(this, "Delivery Address not Found");
+                }
+            }
+            
+       }catch(SQLException ex){
+           JOptionPane.showMessageDialog(this, "Unable to load delivery address " + ex.getMessage());
+       }
+   }
     
 }
 

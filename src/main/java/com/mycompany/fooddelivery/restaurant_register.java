@@ -172,6 +172,10 @@ public class restaurant_register extends JFrame implements ActionListener{
                 }
             }
         
+        }else if(e.getSource() == back){
+            Restaurant r = new Restaurant(customerid);
+            r.setVisible(true);
+            this.dispose();
         }
     }
 }

@@ -1,4 +1,4 @@
-
+ 
 package com.mycompany.fooddelivery;
 
 import java.awt.event.ActionEvent;
@@ -408,7 +408,7 @@ public class mcdoCustomer extends JFrame implements ActionListener {
                     );
 
                     // Open Mapclass after finding the order
-                    MapClass map = new MapClass(customerid);
+                    MapClass map = new MapClass(customerid, orderId);
                     map.setVisible(true);
 
                 } else {
