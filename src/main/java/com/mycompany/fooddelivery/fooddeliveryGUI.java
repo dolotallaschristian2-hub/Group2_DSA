@@ -25,6 +25,23 @@ public class fooddeliveryGUI extends JFrame implements ActionListener {
     private JPanel panel;
     private int customerid;
     
+    private void styleButton(JButton btn, boolean primary){
+        btn.setFont(new Font("SansSerif", Font.BOLD, 14));
+        btn.setFocusPainted(false);
+        btn.setOpaque(true);
+        
+        if(primary){
+            btn.setBackground(primaryBtnBg);
+            btn.setForeground(Color.WHITE);
+            btn.setBorderPainted(false);
+        }else{
+            btn.setBackground(secondaryBtnBg);
+            btn.setForeground(textColor);
+            btn.setBorder(BorderFactory.createLineBorder(borderColor,1,true));
+
+        }
+    }
+    
     fooddeliveryGUI(int customerid){
         setSize(600, 700);
         setTitle("Bai N Eat");
@@ -81,32 +98,29 @@ public class fooddeliveryGUI extends JFrame implements ActionListener {
         
         jpfpass = new JPasswordField();
         jpfpass.setBounds(170, 165, 185, 34);
-        txauser.setFont(new Font("SansSerif", Font.BOLD, 14));
-        txauser.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(borderColor,1,true),BorderFactory.createEmptyBorder(0,8,0,8)));
+        jpfpass.setFont(new Font("SansSerif", Font.BOLD, 14));
+        jpfpass.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(borderColor,1,true),BorderFactory.createEmptyBorder(0,8,0,8)));
         panel.add(jpfpass);
         
         //Setting of Buttons
         btnlogin = new JButton("Login");
         btnlogin.setBounds(180, 235, 160, 42);
-        btnlogin.setFont(new Font("SansSerif", Font.BOLD,14));
-        btnlogin.setForeground(Color.WHITE);
-        btnlogin.setBackground(primaryBtnBg);
-        btnlogin.setFocusPainted(false);
-        btnlogin.setBorderPainted(false);
-        btnlogin.setOpaque(true);
+        styleButton(btnlogin, true);
         panel.add(btnlogin);
         
         btnregister = new JButton("Register");
         btnregister.setBounds(190, 355, 140, 38);
-        btnregister.setBackground(new Color(150, 70, 80));
+        styleButton(btnregister,true);
         panel.add(btnregister);
         
         fpass = new JButton("Forget Password");
-        fpass.setBounds(180, 405, 160, 36);
+        fpass.setBounds(180, 410, 160, 36);
+        styleButton(fpass, false);
         panel.add(fpass);
         
         back = new JButton("<-----");
         back.setBounds(39, 30, 75, 30);
+        styleButton(back, false);
         add(back);
         
         

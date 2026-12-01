@@ -1,5 +1,6 @@
 package com.mycompany.fooddelivery;
 
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -74,6 +75,99 @@ public class menuaddJol extends JFrame implements ActionListener{
         
         save.addActionListener(this);
         back.addActionListener(this);
+        
+        Color peach = new Color(250, 232, 210);
+        Color white = Color.WHITE;
+        Color dark = new Color(28, 33, 39);
+        Color orange = new Color(224, 90, 43);
+        Color light = new Color(248, 250, 252);
+        Color line = new Color(224, 229, 235);
+        
+        getContentPane().setBackground(peach);
+        
+        JPanel box = new JPanel();
+        box.setLayout(null);
+        box.setBounds(30,50,540,490);
+        box.setBackground(white);
+        box.setBorder(BorderFactory.createLineBorder(line,1,true));
+        add(box);
+        
+        back.setBounds(20, 20, 75, 30);
+        back.setFont(new Font("SansSerif", Font.BOLD, 14));
+        back.setBackground(light);
+        back.setForeground(dark);
+        back.setOpaque(true);
+        back.setFocusPainted(false);
+        back.setBorder(BorderFactory.createLineBorder(line, 1, true));
+        box.add(back);
+        
+        title.setBounds(0, 60, 500, 35);
+        title.setFont(new Font("SansSerif", Font.BOLD, 22));
+        title.setForeground(dark);
+        box.add(title);
+        
+        rest.setBounds(40, 125, 130, 32);
+        rest.setFont(new Font("SansSerif", Font.BOLD, 14));
+        rest.setForeground(dark);
+        box.add(rest);
+        
+        name.setBounds(40, 175, 130, 32);
+        name.setFont(new Font("SansSerif", Font.BOLD, 14));
+        name.setForeground(dark);
+        box.add(name);
+        
+        desc.setBounds(40, 225, 130, 32);
+        desc.setFont(new Font("SansSerif", Font.BOLD, 14));
+        desc.setForeground(dark);
+        box.add(desc);
+        
+        price.setBounds(40, 275, 130, 32);
+        price.setFont(new Font("SansSerif", Font.BOLD, 14));
+        price.setForeground(dark);
+        box.add(price);
+        
+        resID.setBounds(180, 125, 260, 32);
+        resID.setFont(new Font("SansSerif",Font.BOLD,14));
+        resID.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),
+                BorderFactory.createEmptyBorder(0,8,0,8)));
+        box.add(resID);
+        
+        restname.setBounds(180, 175, 260, 32);
+        restname.setFont(new Font("SansSerif",Font.BOLD,14));
+        restname.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),
+                BorderFactory.createEmptyBorder(0,8,0,8)));
+        box.add(restname);
+        
+        descrp.setBounds(180, 225, 260, 32);
+        descrp.setFont(new Font("SansSerif",Font.BOLD,14));
+        descrp.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),
+                BorderFactory.createEmptyBorder(0,8,0,8)));
+        box.add(descrp);
+        
+        prices.setBounds(180, 275, 260, 32);
+        prices.setFont(new Font("SansSerif",Font.BOLD,14));
+        prices.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),
+                BorderFactory.createEmptyBorder(0,8,0,8)));
+        box.add(prices);
+        
+        save.setBounds(130,340,110,42);
+        save.setFont(new Font("SansSerif", Font.BOLD, 14));
+        save.setBackground(orange);
+        save.setForeground(white);
+        save.setOpaque(true);
+        save.setFocusPainted(false);
+        save.setBorderPainted(false);
+        box.add(save);
+        
+        clear.setBounds(260,340,110,42);
+        clear.setFont(new Font("SansSerif", Font.BOLD, 14));
+        clear.setBackground(orange);
+        clear.setForeground(white);
+        clear.setOpaque(true);
+        clear.setFocusPainted(false);
+        clear.setBorderPainted(false);
+        box.add(clear);
+        
     }
 
     @Override
