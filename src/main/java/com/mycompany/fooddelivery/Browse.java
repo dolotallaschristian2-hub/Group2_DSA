@@ -249,10 +249,10 @@ public class Browse extends JFrame implements ActionListener{
         infomc.setFont(new Font("SansSerif", Font.BOLD,13));
         infomc.setForeground(muted);
         
-        mcdo.setBounds(20, 420, 110, 40);
+        mcdo.setBounds(260, 20, 130, 36);
         mcdo.setFont(new Font("SansSerif", Font.BOLD, 14));
         mcdo.setBackground(orange);
-        mcdo.setForeground(dark);
+        mcdo.setForeground(white);
         mcdo.setOpaque(true);
         mcdo.setFocusPainted(false);
         mcdo.setBorderPainted(false);
@@ -269,10 +269,10 @@ public class Browse extends JFrame implements ActionListener{
         infojol.setFont(new Font("SansSerif", Font.BOLD,16));
         infojol.setForeground(muted);
         
-        jol.setBounds(20, 420, 110, 40);
+        jol.setBounds(260, 20, 130, 36);
         jol.setFont(new Font("SansSerif", Font.BOLD, 14));
         jol.setBackground(orange);
-        jol.setForeground(dark);
+        jol.setForeground(white);
         jol.setOpaque(true);
         jol.setFocusPainted(false);
         jol.setBorderPainted(false);

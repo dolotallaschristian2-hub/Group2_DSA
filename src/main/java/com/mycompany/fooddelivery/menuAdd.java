@@ -1,236 +1,367 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
 package com.mycompany.fooddelivery;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.*;
 import java.sql.*;
+import javax.swing.*;
+import javax.swing.border.*;
 
+public class menuAdd extends JFrame implements ActionListener {
 
-public class menuAdd extends JFrame implements ActionListener{
-    private JLabel title, rest, name,desc, price;
+    private JLabel title, subtitle;
+    private JLabel rest, name, desc, price;
+
     private JTextField resID, restname, descrp, prices;
+
     private JButton save, clear, back;
+
+    private JPanel header, formPanel;
+
     private int customerid;
-    
-    menuAdd(int customerid){
-        setTitle("Menu Add Item ");
-        setSize(600, 600);
+
+    // COLOR PALETTE
+    Color cream = new Color(248, 241, 231);
+    Color red = new Color(201, 54, 54);
+    Color lightRed = new Color(170, 43, 43);
+    Color peach = new Color(245, 217, 181);
+    Color brown = new Color(84, 45, 43);
+    Color white = Color.WHITE;
+
+    menuAdd(int customerid) {
+
+        this.customerid = customerid;
+
+        setTitle("Bai N Eat - Add Menu Item");
+        setSize(650, 600);
         setLayout(null);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setResizable(false);
         setLocationRelativeTo(null);
-        
-        this.customerid = customerid;
-        
-        title = new JLabel("Add Menu Item",SwingConstants.CENTER);
-        title.setFont(new Font("Arial",Font.BOLD, 14));
-        title.setBounds(200, 20, 250, 30);
-        add(title);
-        
-        rest = new JLabel("Food ID: ");
-        rest.setBounds(80, 90, 130, 30);
-        add(rest);
-        
-        resID = new JTextField();
-        resID.setBounds(180, 90, 250, 30);
-        add(resID);
-        
-        name = new JLabel("Food Name: ");
-        name.setBounds(80, 140, 130, 30);
-        add(name);
-        
-        restname = new JTextField();
-        restname.setBounds(180, 140, 250, 30);
-        add(restname);
-        
-        desc = new JLabel("Description: ");
-        desc.setBounds(80, 190, 130, 30);
-        add(desc);
-        
-        descrp = new JTextField();
-        descrp.setBounds(180, 190, 250, 30);
-        add(descrp);
-        
-        price = new JLabel("Price: ");
-        price.setBounds(80, 240, 130, 30);
-        add(price);
-        
-        prices = new JTextField();
-        prices.setBounds(180, 240, 250, 30);
-        add(prices);
-        
-        save = new JButton("Save");
-        save.setBounds(240, 300, 70, 30);
-        add(save);
-        
-        clear = new JButton("Clear");
-        clear.setBounds(330, 300, 70, 30);
-        add(clear);
-        
+
+        getContentPane().setBackground(cream);
+
+        // HEADER
+        header = new JPanel();
+        header.setLayout(null);
+        header.setBounds(0, 0, 650, 110);
+        header.setBackground(brown);
+        add(header);
+
+        // BACK BUTTON
         back = new JButton("Back");
-        back.setBounds(20, 10, 80, 40);
-        add(back);
-        
+
+        back.setBounds(20, 20, 80, 35);
+
+        back.setBackground(lightRed);
+        back.setForeground(white);
+
+        back.setFont(
+                new Font("Sans-Serif", Font.BOLD, 13)
+        );
+
+        back.setFocusPainted(false);
+        back.setBorderPainted(false);
+
+        header.add(back);
+
+        // TITLE
+        title = new JLabel(
+                "Add Menu Item",
+                SwingConstants.CENTER
+        );
+
+        title.setFont(
+                new Font("Sans-Serif", Font.BOLD, 27)
+        );
+
+        title.setForeground(white);
+        title.setBounds(150, 25, 350, 35);
+
+        header.add(title);
+
+        // SUBTITLE
+        subtitle = new JLabel(
+                "Enter the details of the food item",
+                SwingConstants.CENTER
+        );
+
+        subtitle.setFont(
+                new Font("Sans-Serif", Font.PLAIN, 14)
+        );
+
+        subtitle.setForeground(cream);
+        subtitle.setBounds(150, 65, 350, 25);
+
+        header.add(subtitle);
+
+        // FORM PANEL
+        formPanel = new JPanel();
+        formPanel.setLayout(null);
+        formPanel.setBounds(75, 140, 500, 350);
+        formPanel.setBackground(peach);
+
+        formPanel.setBorder(
+                new CompoundBorder(
+                        new LineBorder(
+                                new Color(225, 195, 160), 1
+                        ),
+                        new EmptyBorder(20, 20, 20, 20)
+                )
+        );
+
+        add(formPanel);
+
+        // FOOD ID
+        rest = createLabel("Food ID:");
+        rest.setBounds(35, 30, 120, 30);
+        formPanel.add(rest);
+
+        resID = createTextField();
+        resID.setBounds(160, 30, 300, 35);
+        formPanel.add(resID);
+
+        // FOOD NAME
+        name = createLabel("Food Name:");
+        name.setBounds(35, 90, 120, 30);
+        formPanel.add(name);
+
+        restname = createTextField();
+        restname.setBounds(160, 90, 300, 35);
+        formPanel.add(restname);
+
+        // DESCRIPTION
+        desc = createLabel("Description:");
+        desc.setBounds(35, 150, 120, 30);
+        formPanel.add(desc);
+
+        descrp = createTextField();
+        descrp.setBounds(160, 150, 300, 35);
+        formPanel.add(descrp);
+
+        // PRICE
+        price = createLabel("Price:");
+        price.setBounds(35, 210, 120, 30);
+        formPanel.add(price);
+
+        prices = createTextField();
+        prices.setBounds(160, 210, 300, 35);
+        formPanel.add(prices);
+
+        // SAVE BUTTON
+        save = new JButton("Save");
+
+        save.setBounds(160, 275, 140, 40);
+
+        save.setBackground(red);
+        save.setForeground(white);
+
+        save.setFont(
+                new Font("Sans-Serif", Font.BOLD, 14)
+        );
+
+        save.setFocusPainted(false);
+        save.setBorderPainted(false);
+
+        save.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+
+        formPanel.add(save);
+
+        // CLEAR BUTTON
+        clear = new JButton("Clear");
+
+        clear.setBounds(320, 275, 140, 40);
+
+        clear.setBackground(lightRed);
+        clear.setForeground(white);
+
+        clear.setFont(
+                new Font("Sans-Serif", Font.BOLD, 14)
+        );
+
+        clear.setFocusPainted(false);
+        clear.setBorderPainted(false);
+
+        clear.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+
+        formPanel.add(clear);
+
+        // ACTION LISTENERS
         save.addActionListener(this);
         clear.addActionListener(this);
         back.addActionListener(this);
-        
-        Color peach = new Color(250, 232, 210);
-        Color white = Color.WHITE;
-        Color dark = new Color(28, 33, 39);
-        Color orange = new Color(224, 90, 43);
-        Color light = new Color(248, 250, 252);
-        Color line = new Color(224, 229, 235);
-        
-        getContentPane().setBackground(peach);
-        
-        JPanel box = new JPanel();
-        box.setLayout(null);
-        box.setBounds(30,50,540,490);
-        box.setBackground(white);
-        box.setBorder(BorderFactory.createLineBorder(line,1,true));
-        add(box);
-        
-        back.setBounds(20, 20, 75, 30);
-        back.setFont(new Font("SansSerif", Font.BOLD, 14));
-        back.setBackground(light);
-        back.setForeground(dark);
-        back.setOpaque(true);
-        back.setFocusPainted(false);
-        back.setBorder(BorderFactory.createLineBorder(line, 1, true));
-        box.add(back);
-        
-        title.setBounds(0, 60, 500, 35);
-        title.setFont(new Font("SansSerif", Font.BOLD, 22));
-        title.setForeground(dark);
-        box.add(title);
-        
-        rest.setBounds(40, 125, 130, 32);
-        rest.setFont(new Font("SansSerif", Font.BOLD, 14));
-        rest.setForeground(dark);
-        box.add(rest);
-        
-        name.setBounds(40, 175, 130, 32);
-        name.setFont(new Font("SansSerif", Font.BOLD, 14));
-        name.setForeground(dark);
-        box.add(name);
-        
-        desc.setBounds(40, 225, 130, 32);
-        desc.setFont(new Font("SansSerif", Font.BOLD, 14));
-        desc.setForeground(dark);
-        box.add(desc);
-        
-        price.setBounds(40, 275, 130, 32);
-        price.setFont(new Font("SansSerif", Font.BOLD, 14));
-        price.setForeground(dark);
-        box.add(price);
-        
-        resID.setBounds(180, 125, 260, 32);
-        resID.setFont(new Font("SansSerif",Font.BOLD,14));
-        resID.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),
-                BorderFactory.createEmptyBorder(0,8,0,8)));
-        box.add(resID);
-        
-        restname.setBounds(180, 175, 260, 32);
-        restname.setFont(new Font("SansSerif",Font.BOLD,14));
-        restname.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),
-                BorderFactory.createEmptyBorder(0,8,0,8)));
-        box.add(restname);
-        
-        descrp.setBounds(180, 225, 260, 32);
-        descrp.setFont(new Font("SansSerif",Font.BOLD,14));
-        descrp.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),
-                BorderFactory.createEmptyBorder(0,8,0,8)));
-        box.add(descrp);
-        
-        prices.setBounds(180, 275, 260, 32);
-        prices.setFont(new Font("SansSerif",Font.BOLD,14));
-        prices.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(line,1,true),
-                BorderFactory.createEmptyBorder(0,8,0,8)));
-        box.add(prices);
-        
-        save.setBounds(130,340,110,42);
-        save.setFont(new Font("SansSerif", Font.BOLD, 14));
-        save.setBackground(orange);
-        save.setForeground(white);
-        save.setOpaque(true);
-        save.setFocusPainted(false);
-        save.setBorderPainted(false);
-        box.add(save);
-        
-        clear.setBounds(260,340,110,42);
-        clear.setFont(new Font("SansSerif", Font.BOLD, 14));
-        clear.setBackground(orange);
-        clear.setForeground(white);
-        clear.setOpaque(true);
-        clear.setFocusPainted(false);
-        clear.setBorderPainted(false);
-        box.add(clear);
+    }
+
+    // LABEL DESIGN
+    private JLabel createLabel(String text) {
+
+        JLabel label = new JLabel(text);
+
+        label.setFont(
+                new Font("Sans-Serif", Font.BOLD, 15)
+        );
+
+        label.setForeground(brown);
+
+        return label;
+    }
+
+    // TEXT FIELD DESIGN
+    private JTextField createTextField() {
+
+        JTextField field = new JTextField();
+
+        field.setFont(
+                new Font("Sans-Serif", Font.PLAIN, 14)
+        );
+
+        field.setBackground(white);
+        field.setForeground(brown);
+
+        field.setCaretColor(red);
+
+        field.setBorder(
+                new CompoundBorder(
+                        new LineBorder(
+                                new Color(210, 180, 150), 1
+                        ),
+                        new EmptyBorder(5, 10, 5, 10)
+                )
+        );
+
+        return field;
+    }
+
+    // CLEAR INPUT FIELDS
+    private void clearFields() {
+
+        resID.setText("");
+        restname.setText("");
+        descrp.setText("");
+        prices.setText("");
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-            if(e.getSource() == save){
-                  String foodID = resID.getText().trim();
-                  String foodname = restname.getText().trim();
-                  String des = descrp.getText().trim();
-                  String pri = prices.getText().trim();
-                  
-                  if(foodID.isEmpty() || foodname.isEmpty() || pri.isEmpty()){
-                      JOptionPane.showMessageDialog(this, "Please Input Food ID, Name and Price", "Info", JOptionPane.INFORMATION_MESSAGE);
-                      return;
-                  }
-                  int foodId;
-                  double money;
-                  try{
-                    foodId = Integer.parseInt(foodID);
-                    money = Double.parseDouble(pri);
-                    
-                    if(foodId <=0 || money <= 0 || !Double.isFinite(money)){
-                        JOptionPane.showMessageDialog(this, "Enter a Valid Amount and ID", "Error", JOptionPane.ERROR_MESSAGE);
-                        return;
-                    } 
-                    }catch(NumberFormatException ex){
-                    JOptionPane.showMessageDialog(this, "Restaurant ID must be a whole number "+ "and price must be numeric.");
+
+        if (e.getSource() == save) {
+
+            String foodID = resID.getText().trim();
+            String foodname = restname.getText().trim();
+            String des = descrp.getText().trim();
+            String pri = prices.getText().trim();
+
+            // VALIDATION
+            if (foodID.isEmpty()
+                    || foodname.isEmpty()
+                    || pri.isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Please input Food ID, Name and Price.",
+                        "Missing Information",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+                return;
+            }
+
+            int foodId;
+            double money;
+
+            try {
+
+                foodId = Integer.parseInt(foodID);
+                money = Double.parseDouble(pri);
+
+                if (foodId <= 0
+                        || money <= 0
+                        || !Double.isFinite(money)) {
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Please enter a valid Food ID and Price.",
+                            "Invalid Input",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+
                     return;
-                    
-                   }
-                   String sql = "INSERT INTO menu (food_id , item_name , description , price) VALUES (?, ?, ?, ?)";
-                   try{
-                      Connection c = DBConnection.getConnection(); 
-                      PreparedStatement pst = c.prepareStatement(sql);
-                      
-                      pst.setInt(1, foodId);
-                      pst.setString(2, foodname);
-                      pst.setString(3, des);
-                      pst.setDouble(4, money);
-                      
-                      int rows = pst.executeUpdate();
-                      
-                      if(rows > 0){
-                          JOptionPane.showMessageDialog(this, "Menu Item Saved Successfully");
-                          
-                          resID.setText("");
-                          restname.setText("");
-                          descrp.setText("");
-                          prices.setText("");
-                      }
-                      
-                      
-                   }catch(SQLException ex){
-                       JOptionPane.showMessageDialog(this, "Error Saving Menu" + ex.getMessage(),"Database Error", JOptionPane.ERROR_MESSAGE );
-                   }
-            }   else if(e.getSource() == clear){
-                resID.setText("");
-                restname.setText("");
-                descrp.setText("");
-                prices.setText("");
-                
-            } else if(e.getSource() == back){
-                mcdoRestaurant r = new mcdoRestaurant(customerid);
-                r.setVisible(true);
-                this.dispose();
+                }
+
+            } catch (NumberFormatException ex) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Food ID must be a whole number "
+                        + "and Price must be numeric.",
+                        "Invalid Input",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
+
+            // DATABASE INSERT
+            String sql =
+                    "INSERT INTO menu "
+                    + "(food_id, item_name, description, price) "
+                    + "VALUES (?, ?, ?, ?)";
+
+            try (
+                    Connection c = DBConnection.getConnection();
+                    PreparedStatement pst = c.prepareStatement(sql)
+            ) {
+
+                pst.setInt(1, foodId);
+                pst.setString(2, foodname);
+                pst.setString(3, des);
+                pst.setDouble(4, money);
+
+                int rows = pst.executeUpdate();
+
+                if (rows > 0) {
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Menu Item Saved Successfully!",
+                            "Success",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+
+                    clearFields();
+                }
+
+            } catch (SQLException ex) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Error Saving Menu: " + ex.getMessage(),
+                        "Database Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+
+        } else if (e.getSource() == clear) {
+
+            clearFields();
+
+        } else if (e.getSource() == back) {
+
+            mcdoRestaurant r =
+                    new mcdoRestaurant(customerid);
+
+            r.setVisible(true);
+
+            this.dispose();
         }
-    }   
+    }
 }
