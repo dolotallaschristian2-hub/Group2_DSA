@@ -26,12 +26,12 @@ public class menuAdd extends JFrame implements ActionListener {
     private int customerid;
 
     // COLOR PALETTE
-    Color cream = new Color(248, 241, 231);
-    Color red = new Color(201, 54, 54);
-    Color lightRed = new Color(170, 43, 43);
-    Color peach = new Color(245, 217, 181);
-    Color brown = new Color(84, 45, 43);
-    Color white = Color.WHITE;
+   Color cream = new Color(234, 244, 241);
+   Color red = new Color(13, 128, 130);
+   Color lightRed = new Color(20, 92, 99);
+   Color peach = new Color(206, 232, 226);
+   Color brown = new Color(22, 50, 64);
+   Color white = Color.WHITE;
 
     menuAdd(int customerid) {
 
@@ -56,7 +56,7 @@ public class menuAdd extends JFrame implements ActionListener {
         // BACK BUTTON
         back = new JButton("Back");
 
-        back.setBounds(20, 20, 80, 35);
+        back.setBounds(20, 20, 80, 35); 
 
         back.setBackground(lightRed);
         back.setForeground(white);
