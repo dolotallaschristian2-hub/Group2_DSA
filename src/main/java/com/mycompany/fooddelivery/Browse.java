@@ -24,7 +24,7 @@ public class Browse extends JFrame implements ActionListener{
         
         this.customerid = customerid;
         
-        Color red = new Color(35, 35 ,35);
+        Color red = new Color(128, 0, 0);
         Color dirty = new Color(220, 220, 190);
         
         title = new JLabel("Browse Food Menu");
