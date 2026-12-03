@@ -157,7 +157,7 @@ public class Homepage extends JFrame implements ActionListener {
         bannerSubtitle.setForeground(cream);
         banner.add(bannerSubtitle);
 
-        restaurantTitle = new JLabel("Choose Your Restaurant");
+        restaurantTitle = new JLabel("WEEKLY DEALS!");
         restaurantTitle.setBounds(15, 10, 370, 30);
         restaurantTitle.setFont(new Font("Arial", Font.BOLD, 18));
         restaurantTitle.setForeground(brown);
@@ -286,8 +286,34 @@ public class Homepage extends JFrame implements ActionListener {
         chowking.setFocusPainted(false);
         chowking.setBorder(BorderFactory.createLineBorder(line,1,true));
         
-       
+        JLabel popular1 = new JLabel("MOST POPULAR!: Mang Inasal - Pecho Large");
+        popular1.setBounds(15,42,370,22);
+        popular1.setFont(new Font("SansSerif", Font.BOLD,14));
+        popular1.setForeground(dark);
+        banner2.add(popular1);
         
+        JLabel popPrice1 = new JLabel(" ₱169 Only and Free Delivery over ₱500")
+  ;     popPrice1.setBounds(15,64,370,20);
+        popPrice1.setFont(new Font("sansSerif", Font.BOLD, 12));
+        popPrice1.setForeground(orange);
+        banner2.add(popPrice1);
+        
+        JPanel divider = new JPanel();
+        divider.setBounds(15,92,370,1);
+        divider.setBackground(line);
+        banner2.add(divider);
+        
+        JLabel popular2 = new JLabel("BEST SELLER!: Mang Inasal - Pecho Large");
+        popular2.setBounds(15,100,370,22);
+        popular2.setFont(new Font("SansSerif", Font.BOLD,14));
+        popular2.setForeground(dark);
+        banner2.add(popular2);
+        
+        JLabel popPrice2 = new JLabel(" ₱99 only with Free drinks of your choice")
+  ;     popPrice2.setBounds(15,122,370,20);
+        popPrice2.setFont(new Font("sansSerif", Font.BOLD, 12));
+        popPrice2.setForeground(orange);
+        banner2.add(popPrice2);
         
         
     }
