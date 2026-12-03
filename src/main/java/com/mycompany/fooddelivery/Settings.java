@@ -4,7 +4,9 @@ package com.mycompany.fooddelivery;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.Connection;
 import javax.swing.*;
+import java.sql.*;
 
 public class Settings extends JFrame implements ActionListener {
     private int customerid;
@@ -75,35 +77,14 @@ public class Settings extends JFrame implements ActionListener {
         editProfile.setBounds(200, 100, 250, 40);
         add(editProfile);
 
-    changePassword = new JButton("Change Password");
-    changePassword.setBounds(200, 160, 250, 40);
-    add(changePassword);
+        changePassword = new JButton("Change Password");
+        changePassword.setBounds(200, 160, 250, 40);
+        add(changePassword);
 
-    manageAddress = new JButton("Manage Address");
-    manageAddress.setBounds(200, 220, 250, 40);
-    add(manageAddress);
+        about = new JButton("About Bai N Eat");
+        about.setBounds(200, 200, 250, 40);
+        add(about);
 
-    notifications = new JButton("Notifications");
-    notifications.setBounds(200, 280, 250, 40);
-    add(notifications);
-
-    about = new JButton("About Bai N Eat");
-    about.setBounds(200, 340, 250, 40);
-    add(about);
-
-// Register action listeners
-        editProfile.addActionListener(this);
-        changePassword.addActionListener(this);
-        manageAddress.addActionListener(this);
-        notifications.addActionListener(this);
-        about.addActionListener(this);
-        home.addActionListener(this);
-        browse.addActionListener(this);
-        settings.addActionListener(this);
-        orders.addActionListener(this);
-        profile.addActionListener(this);
-        logout.addActionListener(this);
-        
         Color peach = new Color(250, 232, 210);
         Color white = Color.WHITE;
         Color dark = new Color(28, 33, 39);
@@ -193,25 +174,7 @@ public class Settings extends JFrame implements ActionListener {
         changePassword.setBorder(BorderFactory.createLineBorder(line, 1, true));
         box.add(changePassword);
         
-        manageAddress.setBounds(50,170,250,45);
-        manageAddress.setFont(new Font("SansSerif", Font.BOLD,14));
-        manageAddress.setBackground(light);
-        manageAddress.setForeground(dark);
-        manageAddress.setOpaque(true);
-        manageAddress.setFocusPainted(false);
-        manageAddress.setBorder(BorderFactory.createLineBorder(line, 1, true));
-        box.add(manageAddress);
-        
-        notifications.setBounds(50,235,250,45);
-        notifications.setFont(new Font("SansSerif", Font.BOLD,14));
-        notifications.setBackground(light);
-        notifications.setForeground(dark);
-        notifications.setOpaque(true);
-        notifications.setFocusPainted(false);
-        notifications.setBorder(BorderFactory.createLineBorder(line, 1, true));
-        box.add(notifications);
-        
-        about.setBounds(50,300,250,45);
+        about.setBounds(50, 180 ,250 ,45);
         about.setFont(new Font("SansSerif", Font.BOLD,14));
         about.setBackground(light);
         about.setForeground(dark);
@@ -219,6 +182,16 @@ public class Settings extends JFrame implements ActionListener {
         about.setFocusPainted(false);
         about.setBorder(BorderFactory.createLineBorder(line, 1, true));
         box.add(about);
+        
+        editProfile.addActionListener(this);
+        changePassword.addActionListener(this);
+        about.addActionListener(this);
+        home.addActionListener(this);
+        browse.addActionListener(this);
+        settings.addActionListener(this);
+        orders.addActionListener(this);
+        profile.addActionListener(this);
+        logout.addActionListener(this);
         
     }
 
@@ -256,19 +229,167 @@ public class Settings extends JFrame implements ActionListener {
                     g.setVisible(true);
                     this.dispose();
             }
+        }else if(e.getSource() == editProfile){
+            editProfiles();
         }
+        
         else if (e.getSource() == changePassword) {
-            JOptionPane.showMessageDialog(this,"Change Password feature","Change Password",JOptionPane.INFORMATION_MESSAGE);
-            
-        } else if (e.getSource() == manageAddress) {
-            JOptionPane.showMessageDialog(this,"Manage your delivery addresses here.","Manage Address",JOptionPane.INFORMATION_MESSAGE);
-            
-        } else if (e.getSource() == notifications) {
-            JOptionPane.showMessageDialog(this,"Order notifications will appear here.","Notifications",JOptionPane.INFORMATION_MESSAGE);
+             changePassword();
             
         } else if (e.getSource() == about) {
             JOptionPane.showMessageDialog(this,"Bai N Eat\nOnline Food Delivery System"+ "\n Beta Version 1.0","About",JOptionPane.INFORMATION_MESSAGE);
-}
+        }
 
     }
+    
+    
+       private void editProfiles() {
+
+    String current;
+
+    try (Connection con = DBConnection.getConnection()) {
+
+        String select = "SELECT username FROM users WHERE id = ?";
+
+        try (PreparedStatement ps = con.prepareStatement(select)) {
+
+            ps.setInt(1, customerid);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    JOptionPane.showMessageDialog(this,
+                            "Customer account not found.");
+                    return;
+                }
+
+                current = rs.getString("username");
+            }
+        }
+
+        JTextField usernameField = new JTextField(current, 20);
+
+        int option = JOptionPane.showConfirmDialog(
+                this,
+                new Object[]{"New Username:", usernameField},
+                "Edit Profile",
+                JOptionPane.OK_CANCEL_OPTION
+        );
+
+        if (option != JOptionPane.OK_OPTION) return;
+
+        String newUsername = usernameField.getText().trim();
+
+        if (newUsername.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Username cannot be empty.");
+            return;
+        }
+
+        if (newUsername.equals(current)) {
+            JOptionPane.showMessageDialog(this,
+                    "No changes were made.");
+            return;
+        }
+
+        String update = "UPDATE users SET username = ? WHERE id = ?";
+
+        try (PreparedStatement ps = con.prepareStatement(update)) {
+
+            ps.setString(1, newUsername);
+            ps.setInt(2, customerid);
+
+            if (ps.executeUpdate() > 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Username successfully changed!\n"
+                        + "New username: " + newUsername);
+            }
+        }
+
+    } catch (SQLException ex) {
+        if (ex.getErrorCode() == 1062) {
+            JOptionPane.showMessageDialog(this,
+                    "Username already exists.");
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Database Error: " + ex.getMessage());
+        }
+    }
+}
+        
+       
+    private void changePassword() {
+
+    JPasswordField passwordField = new JPasswordField(20);
+    JPasswordField confirmField = new JPasswordField(20);
+
+    JPanel panel = new JPanel(new GridLayout(4, 1, 5, 8));
+
+    panel.add(new JLabel("Enter New Password:"));
+    panel.add(passwordField);
+    panel.add(new JLabel("Confirm New Password:"));
+    panel.add(confirmField);
+
+    int option = JOptionPane.showConfirmDialog(
+            this,
+            panel,
+            "Change Password",
+            JOptionPane.OK_CANCEL_OPTION
+    );
+
+    if (option != JOptionPane.OK_OPTION) return;
+
+    String newPassword = new String(passwordField.getPassword());
+    String confirmPassword = new String(confirmField.getPassword());
+
+    if (newPassword.isEmpty() || confirmPassword.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Password cannot be empty.");
+        return;
+    }
+
+    if (!newPassword.equals(confirmPassword)) {
+        JOptionPane.showMessageDialog(this,
+                "Passwords do not match.");
+        return;
+    }
+
+    if (newPassword.length() < 8) {
+        JOptionPane.showMessageDialog(this,
+                "Password must contain at least 8 characters.");
+        return;
+    }
+
+    String hashedPassword;
+
+    try {
+        hashedPassword = encryption.hash(newPassword);
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this,
+                "Hashing Error: " + ex.getMessage());
+        return;
+    }
+
+    String sql = "UPDATE users SET password = ? WHERE id = ?";
+
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setString(1, hashedPassword);
+        ps.setInt(2, customerid);
+
+        int result = ps.executeUpdate();
+
+        if (result > 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Password successfully changed!");
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Customer account not found.");
+        }
+
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this,
+                "Database Error: " + ex.getMessage());
+    }
+}
 }

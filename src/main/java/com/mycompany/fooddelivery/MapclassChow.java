@@ -216,25 +216,25 @@ public class MapclassChow extends JFrame implements ActionListener{
         g2.setFont(new Font("Arial", Font.BOLD, 12));
 
         g2.drawString("National Road", 15, height / 3 - 15);
-        g2.drawString("Biñan Road", 15, height * 2 / 3 - 15);
-        g2.drawString("Poblacion Street", width / 3 + 15, 20);
-        g2.drawString("Bonifacio Street", width * 2 / 3 + 15, 20);
+        g2.drawString("SLEX ", 15, height * 2 / 3 - 15);
+        g2.drawString("Shell Mamplasan", width / 3 + 15, 20);
+        g2.drawString("Olivares South", width * 2 / 3 + 15, 20);
 
         // Landmarks
         drawMarker(g2, 70, height / 3 - 12,
-                   Color.BLUE, "Biñan Plaza");
+                   Color.BLUE, "SLEX");
 
         drawMarker(g2, width / 3 + 20, 60,
-                   Color.ORANGE, "City Hall");
+                   Color.ORANGE, "Customer");
 
         // Restaurant
         drawMarker(g2, width * 2 / 3 - 10,
                    height * 2 / 3 - 12,
-                   Color.RED, "McDonald's");
+                   Color.RED, "Shell Mamplasan");
 
         // Customer
         drawMarker(g2, width - 100, height - 100,
-                   new Color(30, 150, 70), "Customer");
+                   new Color(30, 150, 70), "Chowking");
 
         g2.dispose();
     }

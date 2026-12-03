@@ -229,7 +229,7 @@ public class MapclassMang extends JFrame implements ActionListener{
 
          // Landmark 1
          drawMarker(g2, 90, height / 2 - 12,
-                    Color.BLUE, "Biñan Plaza");
+                    Color.BLUE, "Customer");
 
          // Landmark 2
          drawMarker(g2, width / 2 - 12, 90,
@@ -237,11 +237,11 @@ public class MapclassMang extends JFrame implements ActionListener{
 
          // Restaurant
          drawMarker(g2, width - 160, height / 2 + 30,
-                    Color.RED, "McDonald's");
+                    Color.RED, "Mang Inasal");
 
          // Customer
          drawMarker(g2, width - 100, height - 80,
-                    new Color(30, 150, 70), "Customer");
+                    new Color(30, 150, 70), "Binan Plaza");
 
          g2.dispose();
      }
