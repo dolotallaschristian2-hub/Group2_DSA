@@ -48,10 +48,13 @@ public class jolCustomer extends JFrame implements ActionListener {
         String type;
         String status;
         double total;
+        int estmin;
+        String urgent;
+        int priolevel;
 
         Order(int orderNo, int customerId, String items,
               String address, String type, String status,
-              double total) {
+              double total, int estmin, String urgent) {
 
             this.orderNo = orderNo;
             this.customerId = customerId;
@@ -60,6 +63,8 @@ public class jolCustomer extends JFrame implements ActionListener {
             this.type = type;
             this.status = status;
             this.total = total;
+            this.estmin = estmin;
+            this.urgent = urgent;
         }
 
         @Override
@@ -70,6 +75,8 @@ public class jolCustomer extends JFrame implements ActionListener {
                     + "\nStatus: " + status
                     + "\nAddress: " + address
                     + "\nItems: " + items
+                    + "\nEstimated Minutes: " + estmin + " minutes"
+                    + "\nUrgency: " + urgent
                     + "\nTotal: P" + String.format("%.2f", total)
                     + "\n-----------------------------";
         }
@@ -391,7 +398,7 @@ public class jolCustomer extends JFrame implements ActionListener {
             return;
         }
 
-        if (!customerPhone.matches("[0-9+\\- ]{7,20}")) {
+        if (!customerPhone.matches("[0-9+\\- ]{11,20}")) {
             JOptionPane.showMessageDialog(
                     this, "Please enter a valid phone number.");
             return;
@@ -406,9 +413,13 @@ public class jolCustomer extends JFrame implements ActionListener {
         String items = String.join(", ", cartItems);
 
         String type = isPriority ? "PRIORITY" : "NORMAL";
+        int estmin = isPriority ? 25 : 50;
+        String urgent = isPriority ? "HIGH" : "LOW";
 
-        int savedOrderId = saveOrderDB(
-                items, deliveryAddress, cartTotal, type);
+        Order order = new Order(0, customerid, items, deliveryAddress, type, "Pending", cartTotal, estmin, urgent);
+          
+
+        int savedOrderId = saveOrderDB(order);
 
         if (savedOrderId == -1) {
             return;
@@ -417,9 +428,11 @@ public class jolCustomer extends JFrame implements ActionListener {
         JOptionPane.showMessageDialog(
                 this,
                 "Order placed successfully!\n"
-                + "Order Number: #" + savedOrderId + "\n"
-                + "Delivery Type: " + type + "\n"
-                + "Total: P" + String.format("%.2f", cartTotal),
+                + "Order Number: #" + savedOrderId
+                + "\nDelivery Type: " + type
+                + "\nEstimated Delivery: " + estmin + " minutes"
+                + "\nUrgency: " + urgent
+                + "\nTotal: P" + String.format("%.2f", cartTotal),
                 "Order Successful",
                 JOptionPane.INFORMATION_MESSAGE
         );
@@ -441,27 +454,25 @@ public class jolCustomer extends JFrame implements ActionListener {
     // SAVE ORDER TO DATABASE
     // =========================
 
-    private int saveOrderDB(
-            String items,
-            String deliveryAddress,
-            double total,
-            String type) {
+   private int saveOrderDB(Order order) {
 
         String sql =
                 "INSERT INTO orders_jol "
-                + "(orderid, items, address, total, status, type) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+                + "(customerid, items, address, total, status, type, estimated_minutes, urgency) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(
                      sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setInt(1, customerid);
-            ps.setString(2, items);
-            ps.setString(3, deliveryAddress);
-            ps.setDouble(4, total);
-            ps.setString(5, "Pending");
-            ps.setString(6, type);
+            ps.setString(2, order.items);
+            ps.setString(3, order.address);
+            ps.setDouble(4, order.total);
+            ps.setString(5, order.status);
+            ps.setString(6, order.type);
+            ps.setInt(7, order.estmin);
+            ps.setString(8, order.urgent);
 
             int affectedRows = ps.executeUpdate();
 
@@ -505,7 +516,7 @@ public class jolCustomer extends JFrame implements ActionListener {
 
         String sql =
                 "SELECT orderid, customerid, items, address, "
-                + "total, status, type "
+                + "total, status, type, estimated_minutes, urgency "
                 + "FROM orders_jol "
                 + "ORDER BY orderid ASC";
 
@@ -527,7 +538,9 @@ public class jolCustomer extends JFrame implements ActionListener {
                         rs.getString("address"),
                         type,
                         rs.getString("status"),
-                        rs.getDouble("total")
+                        rs.getDouble("total"),
+                        rs.getInt("estimated_minutes"),
+                        rs.getString("urgency")
                 );
 
                 if ("PRIORITY".equalsIgnoreCase(type)) {

@@ -43,6 +43,8 @@ public class MapclassChow extends JFrame implements ActionListener{
         deliveryRoute.addRoad(resLoc, "Santo Tomas", 2.25);
         deliveryRoute.addRoad(resLoc, "San Antonio", 2.15);
         deliveryRoute.addRoad(resLoc, "Pavilion", 1.15);
+        deliveryRoute.addRoad(resLoc, "Canlalay", 4);
+        deliveryRoute.addRoad("Pavilion", "Biñan Plaza", 3);
         
         loc = new JComboBox<>();
         loadCustomerAdd();
@@ -130,6 +132,9 @@ public class MapclassChow extends JFrame implements ActionListener{
                 }
                 else if(address.toLowerCase().contains("pavilion")){
                     destination = "Pavilion Mall";
+                }
+                else if(address.toLowerCase().contains("canlalay")){
+                    destination = "Canlalay";
                 }
                 if(destination.isEmpty()){
                     text.setText("Location is not Supported Yet");

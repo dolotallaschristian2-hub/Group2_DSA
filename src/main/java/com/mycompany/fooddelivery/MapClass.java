@@ -39,6 +39,8 @@ public class MapClass extends JFrame implements ActionListener{
         deliveryRoute.addRoad(resName, "PUP Biñan- CITE", 2.5);
         deliveryRoute.addRoad("Biñan Plaza", "Santo Tomas", 2.0);
         deliveryRoute.addRoad("Biñan City Hall", "Santo Tomas", 1.5);
+        deliveryRoute.addRoad(resLoc, "San Antonio", 1.7);
+        deliveryRoute.addRoad("Biñan Plaza", "San Antonio", 2.1);
 
         loc = new JComboBox<>();
         loadCustomerAdd();

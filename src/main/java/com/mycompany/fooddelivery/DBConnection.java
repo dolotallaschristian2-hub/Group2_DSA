@@ -82,7 +82,9 @@ public class DBConnection {
                     address VARCHAR(255) NOT NULL,
                     total DECIMAL(10, 2) NOT NULL,
                     status VARCHAR(30) DEFAULT 'Pending',
-                    type VARCHAR(20) NOT NULL DEFAULT 'NORMAL');""",
+                    type VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
+                    estimated_minutes INT NOT NULL DEFAULT 50,
+                    urgency VARCHAR (20) NOT NULL DEFAULT 'LOW');""",
                 
                 """
                 CREATE TABLE IF NOT EXISTS orders_jol (
@@ -92,7 +94,9 @@ public class DBConnection {
                     address VARCHAR(255) NOT NULL,
                     total DECIMAL(10, 2) NOT NULL,
                     status VARCHAR(30) DEFAULT 'Pending',
-                    type VARCHAR(20) NOT NULL DEFAULT 'NORMAL');""",
+                    type VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
+                    estimated_minutes INT NOT NULL DEFAULT 50,
+                    urgency VARCHAR (20) NOT NULL DEFAULT 'LOW');""",
                 
                 """
                 CREATE TABLE IF NOT EXISTS orders_mang (
@@ -102,7 +106,9 @@ public class DBConnection {
                     address VARCHAR(255) NOT NULL,
                     total DECIMAL(10, 2) NOT NULL,
                     status VARCHAR(30) DEFAULT 'Pending',
-                    type VARCHAR(20) NOT NULL DEFAULT 'NORMAL');""",
+                    type VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
+                    estimated_minutes INT NOT NULL DEFAULT 50,
+                    urgency VARCHAR (20) NOT NULL DEFAULT 'LOW');""",
                 
                 """
                 CREATE TABLE IF NOT EXISTS orders_chow (
@@ -112,7 +118,9 @@ public class DBConnection {
                     address VARCHAR(255) NOT NULL,
                     total DECIMAL(10, 2) NOT NULL,
                     status VARCHAR(30) DEFAULT 'Pending',
-                    type VARCHAR(20) NOT NULL DEFAULT 'NORMAL');"""
+                    type VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
+                    estimated_minutes INT NOT NULL DEFAULT 50,
+                    urgency VARCHAR (20) NOT NULL DEFAULT 'LOW');"""
         };
         
         try(Connection c = getConnection();

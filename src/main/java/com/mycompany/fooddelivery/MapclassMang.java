@@ -40,6 +40,7 @@ public class MapclassMang extends JFrame implements ActionListener{
         deliveryRoute.addRoad(resLoc, "Santo Tomas", 2.25);
         deliveryRoute.addRoad(resLoc, "San Antonio", 1.65);
         deliveryRoute.addRoad(resLoc, "Pavilion", 1);
+        deliveryRoute.addRoad("Canlalay", "Biñan Plaza", 1.9);
         
         loc = new JComboBox<>();
         loadCustomerAdd();

@@ -36,11 +36,13 @@ public class MapClassJol extends JFrame implements ActionListener{
         deliveryRoute.addRoad(resName, "Biñan City Hall", 2.0);
         deliveryRoute.addRoad("Biñan City Hall", "Customer Location A", 1.5);
         deliveryRoute.addRoad("Biñan Plaza", "Customer Location A", 2.0);
-        deliveryRoute.addRoad(resName, "PUP Biñan- CITE", 2.5);
+        deliveryRoute.addRoad(resName, "PUP Canlalay", 2.5);
         deliveryRoute.addRoad("Biñan Plaza", "Santo Tomas", 2.0);
         deliveryRoute.addRoad("Biñan City Hall", "Santo Tomas", 1.25);
         deliveryRoute.addRoad("Biñan City Hall", "San Antonio", 0.75);
         deliveryRoute.addRoad("Biñan City Hall", resLoc, 0.5);
+        deliveryRoute.addRoad(resLoc, "Canlalay", 2.6);
+        deliveryRoute.addRoad("Pavilion", "Canlalay", 3);
         
         loc = new JComboBox<>();
         loadCustomerAdd();
