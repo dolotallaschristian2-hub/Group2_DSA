@@ -74,7 +74,7 @@ public class resSearch extends JFrame implements ActionListener {
             return;
         }
 
-        ArrayList<String> restaurants =
+        ArrayList<Hashing.RestaurantInfo> restaurants =
                 hashTable.searchRestaurant(search);
 
         ArrayList<String> locations =
@@ -94,13 +94,13 @@ public class resSearch extends JFrame implements ActionListener {
         resultArea.append("Search: " + search + "\n\n");
         resultArea.append("Available Restaurants:\n\n");
 
-        for (String restaurant : restaurants) {
+        for (Hashing.RestaurantInfo restaurant : restaurants) {
 
             resultArea.append("Restaurant: " + restaurant + "\n");
 
             for (String location : locations) {
 
-                ArrayList<String> matchingRestaurants =
+                ArrayList<Hashing.RestaurantInfo> matchingRestaurants =
                         hashTable.searchRestaurant(location);
 
                 if (matchingRestaurants.contains(restaurant)) {

@@ -131,7 +131,7 @@ public class Homepage extends JFrame implements ActionListener {
                 BorderFactory.createEmptyBorder(3, 8, 3, 8)
             )
         );
-        search.setText("Search food or restaurant");
+        search.setText("");
         main.add(search);
         
         searchb = new JButton("🔎");
@@ -392,39 +392,28 @@ public class Homepage extends JFrame implements ActionListener {
             
         } else if (e.getSource() == searchb){
            
-    String keyword = search.getText().trim();
+            String keyword = search.getText().trim();
 
-    if (keyword.isEmpty() ||
-        keyword.equalsIgnoreCase("Search food or restaurant")) {
+                if (keyword.isEmpty()){
 
-        JOptionPane.showMessageDialog(
-            this,
-            "Please enter a restaurant or location!"
-        );
+            JOptionPane.showMessageDialog(this,"Please enter a restaurant or location!");
+            return;
+                }
 
-        return;
-    }
+            Hashing hashTable = new Hashing();
 
-    Hashing hashTable = new Hashing();
+            ArrayList<Hashing.RestaurantInfo> restaurants = hashTable.searchRestaurant(keyword);
 
-    ArrayList<String> restaurants =
-            hashTable.searchRestaurant(keyword);
+            if (restaurants.isEmpty()) {
 
-    if (restaurants.isEmpty()) {
+                JOptionPane.showMessageDialog(this,"No restaurants found for: " + keyword);
 
-        JOptionPane.showMessageDialog(
-            this,
-            "No restaurants found for: " + keyword
-        );
+            } else {
+                StringBuilder result = new StringBuilder();
+                result.append("Search: ").append(keyword).append("\n\n");
+                result.append("Available Restaurants:\n\n");
 
-    } else {
-
-        StringBuilder result = new StringBuilder();
-
-        result.append("Search: ").append(keyword).append("\n\n");
-        result.append("Available Restaurants:\n\n");
-
-        for (String restaurant : restaurants) {
+        for (   Hashing.RestaurantInfo restaurant : restaurants) {
             result.append("- ").append(restaurant).append("\n");
         }
 
